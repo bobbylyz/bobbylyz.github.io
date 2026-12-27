@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山河行记 · 摄影作品集</title>
+  <meta name="description" content="山河行记 — 2025 至 2026 年的旅行与风光摄影作品集，记录山野、水色与途中的光影。" />
+  <meta name="theme-color" content="#17191a" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="山河行记 首页">
+      <span class="brand-mark">山</span>
+      <span class="brand-text">
+        <strong>山河行记</strong>
+        <small>SHANHE · PHOTO JOURNAL</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#footprints">足迹</a>
+      <a href="#about">关于</a>
+      <a class="nav-cta" href="#works">开始浏览</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="封面">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <p class="hero-kicker">2025 — 2026 · A VISUAL JOURNEY</p>
+        <h1>山河行记</h1>
+        <p class="hero-lead">把走过的路、见过的光，收进一帧一帧的画面里。</p>
+        <div class="hero-stats">
+          <div><span class="stat-num" id="statCount">146</span><span class="stat-label">幅影像</span></div>
+          <div><span class="stat-num">2</span><span class="stat-label">年时光</span></div>
+          <div><span class="stat-num" id="statMonths">12</span><span class="stat-label">个月份</span></div>
+        </div>
+        <a class="hero-btn" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="works" id="works">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">THE GALLERY</p>
+          <h2>作品集</h2>
+        </div>
+        <p class="section-desc">按画幅与年份筛选，点击任意照片可全屏欣赏。支持键盘 ← → 翻页、Esc 关闭。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
+        <div class="toolbar-right">
+          <label class="sort-wrap" for="sortSelect">
+            <span>排序</span>
+            <select id="sortSelect" aria-label="排序方式">
+              <option value="desc">由新到旧</option>
+              <option value="asc">由旧到新</option>
+              <option value="random">随机漫游</option>
+            </select>
+          </label>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </div>
+
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+      <div class="empty" id="empty" hidden>没有符合条件的作品，试试其他筛选。</div>
+    </section>
+
+    <section class="footprints" id="footprints">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">FOOTPRINTS</p>
+          <h2>拍摄足迹</h2>
+        </div>
+        <p class="section-desc">按月份统计的影像分布，记录了每一次出发与停留。</p>
+      </div>
+      <div class="month-chart" id="monthChart"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-copy">
+          <p class="eyebrow">ABOUT</p>
+          <h2>关于这本影像集</h2>
+          <p>这是一份关于远方与日常的光影记录。从山间晨雾、湖面晚霞，到小镇街巷与旅途中的偶然一瞥，每一张照片都留住了一段具体的时光。</p>
+          <p>站点为纯静态页面，托管于 GitHub Pages，无需服务器或数据库即可免费访问。你可以直接修改本页文案、替换 <code>pic/</code> 中的照片，再运行一次生成脚本来更新整站。</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-top">
+            <span class="brand-mark small">山</span>
+            <div>
+              <strong>山河行记</strong>
+              <small>Photography Portfolio</small>
+            </div>
+          </div>
+          <dl class="about-meta">
+            <div><dt>影像数量</dt><dd id="aboutCount">146 幅</dd></div>
+            <div><dt>时间跨度</dt><dd>2025.03 — 2026.12</dd></div>
+            <div><dt>发布方式</dt><dd>GitHub Pages · 免费</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> 山河行记 · 用镜头收藏时光</span>
+    <a href="#top">回到顶部 ↑</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+    <div class="lb-top">
+      <div class="lb-title">
+        <strong id="lbTitle"></strong>
+        <span id="lbMeta"></span>
+      </div>
+      <div class="lb-actions">
+        <span class="lb-counter" id="lbCounter"></span>
+        <a class="lb-icon" id="lbDownload" href="#" download title="下载此图" aria-label="下载此图">↓</a>
+        <button class="lb-icon" id="lbClose" type="button" title="关闭 (Esc)" aria-label="关闭">✕</button>
+      </div>
+    </div>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImage" alt="" />
+    </div>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="下一张">›</button>
+    <div class="lb-bottom" id="lbBottom"></div>
+  </div>
+
+  <script src="data/photos.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
