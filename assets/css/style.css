@@ -101,15 +101,6 @@ button { font: inherit; color: inherit; }
   margin: 0 auto;
   padding: 140px clamp(20px, 6vw, 80px) clamp(110px, 14vh, 170px);
 }
-.hero-rule-top {
-  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 12px; letter-spacing: .42em;
-  color: rgba(255,255,255,.7);
-  margin: 0 0 22px;
-  text-shadow: 0 2px 12px rgba(0,0,0,.6);
-  overflow-wrap: anywhere;
-}
-.hero-rule { display: inline-block; width: 34px; height: 1px; background: var(--accent); }
 .hero h1 {
   font-family: var(--serif);
   font-size: clamp(50px, 8.2vw, 112px);
@@ -663,8 +654,6 @@ body.lb-open { overflow: hidden; }
 }
 @media (max-width: 760px) {
   .nav a:not(:first-child) { display: none; }
-  .hero-rule-top { font-size: 10px; letter-spacing: .16em; gap: 10px; }
-  .hero-rule { width: 22px; }
   .hero-lead { letter-spacing: .08em; font-size: 14px; }
   .hero-stats { font-size: 11px; letter-spacing: .14em; }
   .about-inner { grid-template-columns: 1fr; }

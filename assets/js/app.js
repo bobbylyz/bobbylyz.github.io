@@ -53,7 +53,6 @@
   $("statAlbums") && ($("statAlbums").textContent = albums.length);
   $("statCount") && ($("statCount").textContent = all.length);
   $("statYears") && ($("statYears").textContent = (data.years || []).length);
-  $("heroKicker").textContent = `${data.dateRange} · SHANHE PHOTO ARCHIVE`;
   $("heroStats").textContent = `${data.dateRange} · ${albums.length} 个目录 · ${all.length} 张`;
   $("worksCount").textContent = `共 ${all.length} 张`;
   $("aboutAlbums").textContent = `${albums.length} 个`;
