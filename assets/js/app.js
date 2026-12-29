@@ -415,40 +415,6 @@
     window.scrollTo({ top: state.archiveScroll || $("archive").offsetTop - 70, behavior: "auto" });
   }
 
-  // Footprints
-  function renderMonthChart() {
-    const counts = new Map();
-    all.forEach((p) => {
-      if (p.month) counts.set(p.month, (counts.get(p.month) || 0) + 1);
-    });
-    const entries = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-    const max = Math.max(1, ...entries.map((e) => e[1]));
-    const chart = $("monthChart");
-    chart.innerHTML = "";
-    entries.forEach(([ym, n]) => {
-      const col = document.createElement("button");
-      col.type = "button";
-      col.className = "month-col";
-      col.title = `${ym}：${n} 幅，点击定位对应目录`;
-      col.innerHTML = `
-        <span class="month-count">${n}</span>
-        <div class="bar-wrap"><div class="bar" style="height:${Math.max(6, Math.round((n / max) * 140))}px"></div></div>
-        <span class="month-label">${esc(ym.slice(2).replace("-", "."))}</span>`;
-      col.addEventListener("click", () => {
-        state.month = state.month === ym ? "" : ym;
-        state.year = "all";
-        state.query = "";
-        $("yearSelect").value = "all";
-        $("searchInput").value = "";
-        state.view = "index";
-        renderRail();
-        renderArchive();
-        $("archive").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      chart.appendChild(col);
-    });
-  }
-
   // Lightbox
   const frameLabel = { panorama: "宽幅全景", standard: "标准画幅", portrait: "竖幅", square: "方幅" };
 
@@ -690,7 +656,6 @@
   renderYearSelect();
   renderAlbumSelect();
   renderFilters();
-  renderMonthChart();
   renderArchive();
   syncFromHash();
 })();

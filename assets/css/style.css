@@ -147,24 +147,16 @@ button { font: inherit; color: inherit; }
 @keyframes scrollline { 0% { transform: translateY(-16px); } 100% { transform: translateY(36px); } }
 
 /* Shared sections */
-.archive, .footprints, .album-detail {
+.archive, .album-detail {
   width: min(100%, var(--maxw));
   margin: 0 auto;
   padding: clamp(56px, 6vw, 96px) clamp(16px, 4vw, 48px);
 }
-.section-head {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 32px; flex-wrap: wrap;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 32px;
-}
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .32em; color: var(--accent); margin: 0 0 12px; }
-.section-head h2, .about h2 {
+.about h2 {
   font-family: var(--serif); font-size: clamp(28px, 3.4vw, 40px);
   font-weight: 700; letter-spacing: .1em; margin: 0;
 }
-.section-desc { max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.9; margin: 0; }
 
 /* Works header + view switch (reference style) */
 .works-head {
@@ -438,31 +430,6 @@ button { font: inherit; color: inherit; }
 .pager-btn strong { color: var(--ink); font-weight: 500; margin-left: 6px; }
 .pager-btn:hover strong { color: var(--accent); }
 .album-masonry { margin-bottom: 40px; }
-
-/* Footprints */
-.footprints { padding-top: 0; }
-.month-chart {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
-  gap: 14px;
-  align-items: end;
-  padding-top: 20px;
-}
-.month-col {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  border: 0; background: transparent; cursor: pointer; padding: 0;
-}
-.bar-wrap { width: 100%; height: 150px; display: flex; align-items: flex-end; justify-content: center; }
-.bar {
-  width: min(34px, 70%);
-  background: var(--ink);
-  border-radius: 2px 2px 0 0;
-  transition: background .2s, height .5s;
-  min-height: 3px;
-}
-.month-col:hover .bar { background: var(--accent); }
-.month-count { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
-.month-label { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
 
 /* About */
 .about { background: var(--paper-alt); border-top: 1px solid var(--line); }
