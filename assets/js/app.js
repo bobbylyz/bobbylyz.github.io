@@ -19,11 +19,12 @@
   });
 
   const state = {
-    view: "index",
+    view: "all",
     query: "",
     year: "all",
     month: "",
     filter: "all",
+    albumFilter: "all",
     sort: "desc",
     albumId: null,
     archiveScroll: 0,
@@ -49,10 +50,12 @@
   const lbDownload = $("lbDownload");
 
   // Header & static info
-  $("statAlbums").textContent = data.albumCount || albums.length;
-  $("statCount").textContent = data.count || all.length;
-  $("statYears").textContent = (data.years || []).length;
-  $("heroKicker").textContent = `${data.dateRange} · A VISUAL ARCHIVE`;
+  $("statAlbums") && ($("statAlbums").textContent = albums.length);
+  $("statCount") && ($("statCount").textContent = all.length);
+  $("statYears") && ($("statYears").textContent = (data.years || []).length);
+  $("heroKicker").textContent = `${data.dateRange} · SHANHE PHOTO ARCHIVE`;
+  $("heroStats").textContent = `${data.dateRange} · ${albums.length} 个目录 · ${all.length} 张`;
+  $("worksCount").textContent = `共 ${all.length} 张`;
   $("aboutAlbums").textContent = `${albums.length} 个`;
   $("aboutCount").textContent = `${all.length} 幅`;
   $("aboutRange").textContent = data.dateRange || "";
@@ -118,6 +121,13 @@
     sel.value = state.year;
   }
 
+  function renderAlbumSelect() {
+    const sel = $("albumSelect");
+    sel.innerHTML = '<option value="all">全部目录</option>' +
+      albums.map((a) => `<option value="${esc(a.id)}">${String(a.index).padStart(3, "0")} · ${esc(a.name)} (${a.count})</option>`).join("");
+    sel.value = state.albumFilter;
+  }
+
   function filteredAlbums() {
     const q = state.query.trim().toLowerCase();
     return albums.filter((a) => {
@@ -134,34 +144,73 @@
     });
   }
 
-  function photoCard(p, index) {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "card";
-    card.setAttribute("aria-label", `查看 ${p.title}`);
-    card.style.animationDelay = `${Math.min(index, 12) * 25}ms`;
-    const img = document.createElement("img");
-    img.src = p.thumb;
-    img.alt = p.title;
-    img.loading = index < 24 ? "eager" : "lazy";
-    img.decoding = "async";
-    img.width = p.thumbW;
-    img.height = p.thumbH;
-    img.style.aspectRatio = `${p.thumbW} / ${p.thumbH}`;
-    const overlay = document.createElement("span");
-    overlay.className = "card-overlay";
-    overlay.innerHTML = `<strong>${esc(p.title)}</strong><small>${esc(p.date || "珍藏影像")} · ${esc(p.albumName)}</small>`;
-    card.append(img, overlay);
-    card.addEventListener("click", () => openLightbox(index, state.list));
-    return card;
+  // Justified rows: no crop, equal height per row, fills container width (reference layout)
+  const masonryCache = new WeakMap();
+  function renderJustified(el, list, startIndex) {
+    const prev = masonryCache.get(el);
+    if (prev && prev.list === list && prev.width === el.clientWidth) return;
+    masonryCache.set(el, { list, width: el.clientWidth });
+
+    const gap = window.innerWidth <= 760 ? 8 : 12;
+    const c = Math.max(240, el.clientWidth);
+    const cols = window.innerWidth >= 1024 ? 6 : window.innerWidth >= 640 ? 3 : 2;
+    const target = (c - gap * (cols - 1)) / cols;
+
+    el.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    let n = 0;
+    let seq = 0;
+    while (n < list.length) {
+      let sum = 0;
+      let count = 0;
+      const ratioOf = (p) => (p.thumbW && p.thumbH) ? p.thumbW / p.thumbH : (p.width / p.height || 1.5);
+      while (n + count < list.length) {
+        const r = ratioOf(list[n + count]);
+        const v = (c - gap * count) / (sum + r);
+        if (count > 0 && (sum * target + gap * count >= c || (count >= 2 && v < target * 0.72))) break;
+        sum += r;
+        count++;
+        if (count >= cols) break;
+      }
+      if (!count) count = 1;
+      const rowH = (n + count >= list.length) ? target : (c - gap * (count - 1)) / sum;
+      const row = document.createElement("div");
+      row.className = "masonry-row";
+      for (let k = 0; k < count; k++) {
+        const idx = n + k;
+        const p = list[idx];
+        const r = ratioOf(p);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "masonry-item";
+        card.setAttribute("aria-label", `查看 ${p.title}`);
+        card.style.flex = `${r} 1 0`;
+        card.style.height = `${rowH}px`;
+        const img = document.createElement("img");
+        img.src = p.thumb;
+        img.alt = p.title;
+        img.loading = seq < 24 ? "eager" : "lazy";
+        img.decoding = "async";
+        img.width = p.thumbW || p.width;
+        img.height = p.thumbH || p.height;
+        const overlay = document.createElement("span");
+        overlay.className = "card-overlay";
+        overlay.innerHTML = `<strong>${esc(p.title)}</strong><small>${esc(p.date || "珍藏影像")} · ${esc(p.albumName || "")}</small>`;
+        card.append(img, overlay);
+        const pos = startIndex === undefined ? idx : startIndex + idx;
+        card.addEventListener("click", () => openLightbox(pos, state.list));
+        row.appendChild(card);
+        seq++;
+      }
+      frag.appendChild(row);
+      n += count;
+    }
+    el.appendChild(frag);
   }
 
   function fillGallery(el, list) {
-    el.innerHTML = "";
     state.list = list;
-    const frag = document.createDocumentFragment();
-    list.forEach((p, i) => frag.appendChild(photoCard(p, i)));
-    el.appendChild(frag);
+    renderJustified(el, list, 0);
   }
 
   function renderIndexView() {
@@ -277,10 +326,12 @@
   function renderAllView() {
     const def = filterDefs.find((f) => f.key === state.filter) || filterDefs[0];
     let list = all.filter(def.test);
+    if (state.albumFilter !== "all") list = list.filter((p) => p.album === state.albumFilter);
     if (state.sort === "asc") list.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
     else if (state.sort === "desc") list.sort((a, b) => b.date.localeCompare(a.date) || a.id - b.id);
     else list = shuffle(list);
-    fillGallery($("gallery"), list);
+    fillGallery($("masonry"), list);
+    $("worksCount").textContent = `共 ${all.length} 张`;
     $("resultCount").textContent = `${list.length} / ${all.length} 幅`;
     $("empty").hidden = list.length > 0;
   }
@@ -290,18 +341,18 @@
     header.classList.toggle("scrolled", window.scrollY > 40);
     $("archive").hidden = false;
     $("albumDetail").hidden = true;
+    $("allView").hidden = state.view !== "all";
+    $("indexLayout").hidden = state.view === "all";
     $("indexView").hidden = state.view !== "index";
     $("cardsView").hidden = state.view !== "cards";
-    $("allView").hidden = state.view !== "all";
-    $("archiveTools").hidden = state.view === "all";
     document.querySelectorAll("#viewTabs .tab").forEach((t) => {
       const active = t.dataset.view === state.view;
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
     });
-    if (state.view === "index") renderIndexView();
-    else if (state.view === "cards") renderCardsView();
-    else renderAllView();
+    if (state.view === "all") renderAllView();
+    else if (state.view === "index") renderIndexView();
+    else renderCardsView();
   }
 
   // Album detail
@@ -565,9 +616,12 @@
       renderArchive();
     });
   });
+  document.querySelector('.nav a[data-nav="index"]').addEventListener("click", () => {
+    state.view = "index";
+    renderArchive();
+  });
   $("searchInput").addEventListener("input", (e) => {
     state.query = e.target.value;
-    if (state.view === "all") state.view = "index";
     renderArchive();
   });
   $("yearSelect").addEventListener("change", (e) => {
@@ -575,6 +629,10 @@
     state.month = "";
     renderRail();
     renderArchive();
+  });
+  $("albumSelect").addEventListener("change", (e) => {
+    state.albumFilter = e.target.value;
+    renderAllView();
   });
   $("sortSelect").addEventListener("change", (e) => {
     state.sort = e.target.value;
@@ -584,6 +642,16 @@
   window.addEventListener("hashchange", syncFromHash);
   window.addEventListener("scroll", () => {
     header.classList.toggle("scrolled", window.scrollY > 40);
+  }, { passive: true });
+
+  // Relayout justified rows on resize
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!$("albumDetail").hidden) renderJustified($("albumGallery"), state.list, 0);
+      else if (state.view === "all" && !$("allView").hidden) renderJustified($("masonry"), state.list, 0);
+    }, 140);
   }, { passive: true });
 
   function syncFromHash() {
@@ -621,6 +689,7 @@
 
   renderRail();
   renderYearSelect();
+  renderAlbumSelect();
   renderFilters();
   renderMonthChart();
   renderArchive();

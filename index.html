@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山河行记 · 摄影目录索引</title>
-  <meta name="description" content="山河行记 — 按拍摄目录索引编排的旅行与风光摄影档案，记录山野、水色与途中的光影。" />
-  <meta name="theme-color" content="#17191a" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229g" />
+  <title>山河行记 · 摄影作品档案</title>
+  <meta name="description" content="山河行记 — 记录山野、水色与途中的光影，115 个目录、819 幅影像的旅行与风光摄影档案。" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230a" />
 </head>
 <body>
   <header class="site-header" id="header">
@@ -18,10 +18,10 @@
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#archive">目录索引</a>
+      <a href="#archive">全部作品</a>
+      <a href="#archive" data-nav="index">目录索引</a>
       <a href="#footprints">足迹</a>
       <a href="#about">关于</a>
-      <a class="nav-cta" href="#archive">开始浏览</a>
     </nav>
   </header>
 
@@ -30,36 +30,57 @@
       <div class="hero-bg" id="heroBg"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
-        <p class="hero-kicker" id="heroKicker">2021 — 2026 · A VISUAL ARCHIVE</p>
+        <p class="hero-rule-top"><span class="hero-rule" aria-hidden="true"></span><span id="heroKicker">SHANHE · PHOTO ARCHIVE</span></p>
         <h1>山河行记</h1>
         <p class="hero-lead">以目录为卷，以光影为页。把走过的路、见过的光，一一归档。</p>
-        <div class="hero-stats">
-          <div><span class="stat-num" id="statAlbums">115</span><span class="stat-label">个目录</span></div>
-          <div><span class="stat-num" id="statCount">819</span><span class="stat-label">幅影像</span></div>
-          <div><span class="stat-num" id="statYears">6</span><span class="stat-label">年时光</span></div>
-        </div>
-        <a class="hero-btn" href="#archive">浏览目录索引 <span aria-hidden="true">↓</span></a>
+        <p class="hero-stats" id="heroStats">2021 — 2026 · 115 个目录 · 819 张</p>
       </div>
-      <div class="hero-scroll" aria-hidden="true"><span></span></div>
+      <a class="hero-scroll" href="#archive" aria-label="下滑进入画廊">
+        <span class="scroll-text">下滑 · 进入画廊</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
     <section class="archive" id="archive">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">DIRECTORY INDEX</p>
-          <h2>目录索引</h2>
+      <div class="works-head">
+        <div class="works-head-left">
+          <h2>全部作品</h2>
+          <span class="works-count" id="worksCount">共 819 张</span>
+        </div>
+        <div class="view-switch" id="viewTabs" role="tablist" aria-label="浏览方式">
+          <button type="button" class="tab active" data-view="all" role="tab" aria-selected="true">瀑布流视图</button>
+          <button type="button" class="tab" data-view="index" role="tab" aria-selected="false">目录索引</button>
+          <button type="button" class="tab" data-view="cards" role="tab" aria-selected="false">相册墙</button>
         </div>
       </div>
 
-      <div class="archive-layout">
+      <div id="allView" class="view-panel">
+        <div class="works-toolbar">
+          <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
+          <div class="works-tools">
+            <label class="select-wrap" for="albumSelect">
+              <span>目录</span>
+              <select id="albumSelect" aria-label="按目录筛选"></select>
+            </label>
+            <label class="select-wrap" for="sortSelect">
+              <span>排序</span>
+              <select id="sortSelect" aria-label="排序方式">
+                <option value="desc">由新到旧</option>
+                <option value="asc">由旧到新</option>
+                <option value="random">随机漫游</option>
+              </select>
+            </label>
+            <span class="result-count" id="resultCount"></span>
+          </div>
+        </div>
+        <div class="masonry" id="masonry" aria-live="polite"></div>
+        <div class="empty" id="empty" hidden>没有符合条件的作品，试试其他筛选。</div>
+      </div>
+
+      <div class="archive-layout" id="indexLayout" hidden>
         <aside class="index-rail" id="yearRail" aria-label="年份索引"></aside>
         <div class="archive-main">
           <div class="archive-toolbar">
-            <div class="view-tabs" id="viewTabs" role="tablist" aria-label="浏览方式">
-              <button type="button" class="tab active" data-view="index" role="tab" aria-selected="true">索引列表</button>
-              <button type="button" class="tab" data-view="cards" role="tab" aria-selected="false">相册墙</button>
-              <button type="button" class="tab" data-view="all" role="tab" aria-selected="false">全部影像</button>
-            </div>
             <div class="archive-tools" id="archiveTools">
               <label class="search-wrap">
                 <span aria-hidden="true">⌕</span>
@@ -68,27 +89,8 @@
               <select id="yearSelect" aria-label="按年份筛选"></select>
             </div>
           </div>
-
           <div id="indexView" class="view-panel"></div>
           <div id="cardsView" class="view-panel" hidden></div>
-          <div id="allView" class="view-panel" hidden>
-            <div class="toolbar">
-              <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
-              <div class="toolbar-right">
-                <label class="sort-wrap" for="sortSelect">
-                  <span>排序</span>
-                  <select id="sortSelect" aria-label="排序方式">
-                    <option value="desc">由新到旧</option>
-                    <option value="asc">由旧到新</option>
-                    <option value="random">随机漫游</option>
-                  </select>
-                </label>
-                <span class="result-count" id="resultCount"></span>
-              </div>
-            </div>
-            <div class="gallery" id="gallery" aria-live="polite"></div>
-            <div class="empty" id="empty" hidden>没有符合条件的作品，试试其他筛选。</div>
-          </div>
           <div class="empty" id="albumEmpty" hidden>没有匹配的目录，试试其他关键词或年份。</div>
         </div>
       </div>
@@ -97,12 +99,12 @@
     <section class="album-detail" id="albumDetail" hidden>
       <div class="album-detail-inner">
         <div class="crumb-bar">
-          <button type="button" class="back-btn" id="backToIndex">← 返回目录索引</button>
+          <button type="button" class="back-btn" id="backToIndex">← 返回全部作品</button>
           <span class="crumb-path" id="crumbPath"></span>
         </div>
         <div class="album-head" id="albumHead"></div>
         <div class="album-pager" id="albumPager"></div>
-        <div class="gallery album-gallery" id="albumGallery" aria-live="polite"></div>
+        <div class="masonry album-masonry" id="albumGallery" aria-live="polite"></div>
       </div>
     </section>
 
@@ -187,6 +189,6 @@
   </div>
 
   <script src="data/photos.js"></script>
-  <script src="assets/js/app.js?v=20261229g"></script>
+  <script src="assets/js/app.js?v=20261230a"></script>
 </body>
 </html>
