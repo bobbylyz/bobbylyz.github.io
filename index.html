@@ -150,6 +150,7 @@
   </footer>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+    <div class="lb-backdrop" aria-hidden="true"><img id="lbBackdrop" alt="" /></div>
     <div class="lb-top">
       <div class="lb-title">
         <strong id="lbTitle"></strong>
@@ -157,8 +158,15 @@
       </div>
       <div class="lb-actions">
         <span class="lb-counter" id="lbCounter"></span>
-        <a class="lb-icon" id="lbDownload" href="#" download title="下载此图" aria-label="下载此图">↓</a>
-        <button class="lb-icon" id="lbClose" type="button" title="关闭 (Esc)" aria-label="关闭">✕</button>
+        <button class="lb-icon" id="lbFullscreen" type="button" title="全屏 (F)" aria-label="全屏">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        </button>
+        <a class="lb-icon" id="lbDownload" href="#" download title="下载此图" aria-label="下载此图">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+        </a>
+        <button class="lb-icon" id="lbClose" type="button" title="关闭 (Esc)" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
       </div>
     </div>
     <button class="lb-nav prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
@@ -166,7 +174,10 @@
       <img id="lbImage" alt="" />
     </div>
     <button class="lb-nav next" id="lbNext" type="button" aria-label="下一张">›</button>
-    <div class="lb-bottom" id="lbBottom"></div>
+    <div class="lb-bottom" id="lbBottom">
+      <div class="lb-info"><span class="lb-info-dot" aria-hidden="true"></span><span id="lbInfoText"></span></div>
+      <div class="lb-film" id="lbFilm" aria-label="缩略图导航"></div>
+    </div>
   </div>
 
   <script src="data/photos.js"></script>

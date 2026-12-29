@@ -43,7 +43,9 @@
   const lbTitle = $("lbTitle");
   const lbMeta = $("lbMeta");
   const lbCounter = $("lbCounter");
-  const lbBottom = $("lbBottom");
+  const lbBackdrop = $("lbBackdrop");
+  const lbFilm = $("lbFilm");
+  const lbInfoText = $("lbInfoText");
   const lbDownload = $("lbDownload");
 
   // Header & static info
@@ -400,30 +402,68 @@
   // Lightbox
   const frameLabel = { panorama: "宽幅全景", standard: "标准画幅", portrait: "竖幅", square: "方幅" };
 
+  function infoLine(p) {
+    const parts = [];
+    const m = (p.filename || "").match(/^(20\d{6})(?:_(\d{6}))?/);
+    if (m) {
+      const d = m[1];
+      const t = m[2] ? ` ${m[2].slice(0, 2)}:${m[2].slice(2, 4)}:${m[2].slice(4, 6)}` : "";
+      parts.push(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}${t}`);
+    } else if (p.date) parts.push(p.date);
+    if (p.albumName) parts.push(p.albumName.replace(/^20\d{6}[-_.]?\d{0,4}[_\s]+/, ""));
+    parts.push(frameLabel[p.frame] || "影像");
+    parts.push(`${p.width} × ${p.height}`);
+    if (p.filename) parts.push(p.filename);
+    return parts.join("  ·  ");
+  }
+
+  function renderFilm(list) {
+    lbFilm.innerHTML = list.map((p, i) =>
+      `<button type="button" data-i="${i}" title="${esc(p.title || p.filename)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"></button>`
+    ).join("");
+  }
+
   function showSlide(index) {
     const list = state.list;
     if (!list.length) return;
     state.current = (index + list.length) % list.length;
     const p = list[state.current];
     lbImage.src = p.large;
+    lbBackdrop.src = p.thumb;
     lbImage.alt = p.title;
     lbTitle.textContent = p.title;
     lbMeta.textContent = `${p.date || "未知日期"} · ${frameLabel[p.frame] || "影像"} · ${p.width} × ${p.height} · ${p.albumName}`;
     lbCounter.textContent = `${state.current + 1} / ${list.length}`;
-    lbBottom.textContent = p.source;
+    lbInfoText.textContent = infoLine(p);
     lbDownload.href = p.large;
     lbDownload.setAttribute("download", p.filename.replace(/\.[^.]+$/, "") + ".jpg");
+    const btns = lbFilm.querySelectorAll("button");
+    btns.forEach((b, i) => b.classList.toggle("active", i === state.current));
+    const active = btns[state.current];
+    if (active) {
+      const target = active.offsetLeft - lbFilm.clientWidth / 2 + active.clientWidth / 2;
+      lbFilm.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    }
     [state.current - 1, state.current + 1].forEach((i) => {
       const n = list[(i + list.length) % list.length];
       if (n) { const pre = new Image(); pre.src = n.large; }
     });
   }
 
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else if (lightbox.requestFullscreen) {
+      lightbox.requestFullscreen().catch(() => {});
+    }
+  }
+
   function openLightbox(index, list) {
-    state.list = list.length ? list : state.list;
-    showSlide(index);
+    if (list && list.length) state.list = list;
+    renderFilm(state.list);
     lightbox.hidden = false;
     document.body.classList.add("lb-open");
+    showSlide(index);
     $("lbClose").focus();
   }
 
@@ -431,19 +471,32 @@
     lightbox.hidden = true;
     document.body.classList.remove("lb-open");
     lbImage.removeAttribute("src");
+    lbBackdrop.removeAttribute("src");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
   $("lbClose").addEventListener("click", closeLightbox);
+  $("lbFullscreen").addEventListener("click", toggleFullscreen);
   $("lbPrev").addEventListener("click", () => showSlide(state.current - 1));
   $("lbNext").addEventListener("click", () => showSlide(state.current + 1));
+  lbFilm.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-i]");
+    if (btn) showSlide(Number(btn.dataset.i));
+  });
   $("lbStage").addEventListener("click", (e) => {
     if (e.target === $("lbStage")) closeLightbox();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const on = !!document.fullscreenElement;
+    $("lbFullscreen").classList.toggle("is-active", on);
+    $("lbFullscreen").title = on ? "退出全屏 (F)" : "全屏 (F)";
   });
   document.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") showSlide(state.current - 1);
     if (e.key === "ArrowRight") showSlide(state.current + 1);
+    if (e.key === "f" || e.key === "F") toggleFullscreen();
   });
 
   let touchX = null;
