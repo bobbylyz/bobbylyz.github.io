@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山河行记 · 摄影作品集</title>
-  <meta name="description" content="山河行记 — 2025 至 2026 年的旅行与风光摄影作品集，记录山野、水色与途中的光影。" />
+  <title>山河行记 · 摄影目录索引</title>
+  <meta name="description" content="山河行记 — 按拍摄目录索引编排的旅行与风光摄影档案，记录山野、水色与途中的光影。" />
   <meta name="theme-color" content="#17191a" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -14,14 +14,14 @@
       <span class="brand-mark">山</span>
       <span class="brand-text">
         <strong>山河行记</strong>
-        <small>SHANHE · PHOTO JOURNAL</small>
+        <small>SHANHE · PHOTO ARCHIVE</small>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#works">作品</a>
+      <a href="#archive">目录索引</a>
       <a href="#footprints">足迹</a>
       <a href="#about">关于</a>
-      <a class="nav-cta" href="#works">开始浏览</a>
+      <a class="nav-cta" href="#archive">开始浏览</a>
     </nav>
   </header>
 
@@ -30,45 +30,81 @@
       <div class="hero-bg" id="heroBg"></div>
       <div class="hero-shade"></div>
       <div class="hero-inner">
-        <p class="hero-kicker">2025 — 2026 · A VISUAL JOURNEY</p>
+        <p class="hero-kicker" id="heroKicker">2021 — 2026 · A VISUAL ARCHIVE</p>
         <h1>山河行记</h1>
-        <p class="hero-lead">把走过的路、见过的光，收进一帧一帧的画面里。</p>
+        <p class="hero-lead">以目录为卷，以光影为页。把走过的路、见过的光，一一归档。</p>
         <div class="hero-stats">
-          <div><span class="stat-num" id="statCount">146</span><span class="stat-label">幅影像</span></div>
-          <div><span class="stat-num">2</span><span class="stat-label">年时光</span></div>
-          <div><span class="stat-num" id="statMonths">12</span><span class="stat-label">个月份</span></div>
+          <div><span class="stat-num" id="statAlbums">115</span><span class="stat-label">个目录</span></div>
+          <div><span class="stat-num" id="statCount">819</span><span class="stat-label">幅影像</span></div>
+          <div><span class="stat-num" id="statYears">6</span><span class="stat-label">年时光</span></div>
         </div>
-        <a class="hero-btn" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
+        <a class="hero-btn" href="#archive">浏览目录索引 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-scroll" aria-hidden="true"><span></span></div>
     </section>
 
-    <section class="works" id="works">
+    <section class="archive" id="archive">
       <div class="section-head">
         <div>
-          <p class="eyebrow">THE GALLERY</p>
-          <h2>作品集</h2>
+          <p class="eyebrow">DIRECTORY INDEX</p>
+          <h2>目录索引</h2>
         </div>
-        <p class="section-desc">按画幅与年份筛选，点击任意照片可全屏欣赏。支持键盘 ← → 翻页、Esc 关闭。</p>
+        <p class="section-desc">按拍摄目录与年份编排，空目录不收录。点击任意目录进入相册，支持全屏灯箱浏览；也可切换到相册墙或全部影像。</p>
       </div>
 
-      <div class="toolbar">
-        <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
-        <div class="toolbar-right">
-          <label class="sort-wrap" for="sortSelect">
-            <span>排序</span>
-            <select id="sortSelect" aria-label="排序方式">
-              <option value="desc">由新到旧</option>
-              <option value="asc">由旧到新</option>
-              <option value="random">随机漫游</option>
-            </select>
-          </label>
-          <span class="result-count" id="resultCount"></span>
+      <div class="archive-layout">
+        <aside class="index-rail" id="yearRail" aria-label="年份索引"></aside>
+        <div class="archive-main">
+          <div class="archive-toolbar">
+            <div class="view-tabs" id="viewTabs" role="tablist" aria-label="浏览方式">
+              <button type="button" class="tab active" data-view="index" role="tab" aria-selected="true">索引列表</button>
+              <button type="button" class="tab" data-view="cards" role="tab" aria-selected="false">相册墙</button>
+              <button type="button" class="tab" data-view="all" role="tab" aria-selected="false">全部影像</button>
+            </div>
+            <div class="archive-tools" id="archiveTools">
+              <label class="search-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input type="search" id="searchInput" placeholder="搜索目录或日期…" aria-label="搜索目录或日期" />
+              </label>
+              <select id="yearSelect" aria-label="按年份筛选"></select>
+            </div>
+          </div>
+
+          <div id="indexView" class="view-panel"></div>
+          <div id="cardsView" class="view-panel" hidden></div>
+          <div id="allView" class="view-panel" hidden>
+            <div class="toolbar">
+              <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
+              <div class="toolbar-right">
+                <label class="sort-wrap" for="sortSelect">
+                  <span>排序</span>
+                  <select id="sortSelect" aria-label="排序方式">
+                    <option value="desc">由新到旧</option>
+                    <option value="asc">由旧到新</option>
+                    <option value="random">随机漫游</option>
+                  </select>
+                </label>
+                <span class="result-count" id="resultCount"></span>
+              </div>
+            </div>
+            <div class="gallery" id="gallery" aria-live="polite"></div>
+            <div class="empty" id="empty" hidden>没有符合条件的作品，试试其他筛选。</div>
+          </div>
+          <div class="empty" id="albumEmpty" hidden>没有匹配的目录，试试其他关键词或年份。</div>
         </div>
       </div>
+    </section>
 
-      <div class="gallery" id="gallery" aria-live="polite"></div>
-      <div class="empty" id="empty" hidden>没有符合条件的作品，试试其他筛选。</div>
+    <section class="album-detail" id="albumDetail" hidden>
+      <div class="album-detail-inner">
+        <div class="crumb-bar">
+          <button type="button" class="back-btn" id="backToIndex">← 返回目录索引</button>
+          <span class="crumb-path" id="crumbPath"></span>
+        </div>
+        <div class="album-head" id="albumHead"></div>
+        <div class="album-pager" id="albumPager"></div>
+        <div class="gallery album-gallery" id="albumGallery" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="footprints" id="footprints">
@@ -77,7 +113,7 @@
           <p class="eyebrow">FOOTPRINTS</p>
           <h2>拍摄足迹</h2>
         </div>
-        <p class="section-desc">按月份统计的影像分布，记录了每一次出发与停留。</p>
+        <p class="section-desc">按月份统计的影像分布。点击任意月份，可在目录索引中定位对应月份。</p>
       </div>
       <div class="month-chart" id="monthChart"></div>
     </section>
@@ -87,20 +123,21 @@
         <div class="about-copy">
           <p class="eyebrow">ABOUT</p>
           <h2>关于这本影像集</h2>
-          <p>这是一份关于远方与日常的光影记录。从山间晨雾、湖面晚霞，到小镇街巷与旅途中的偶然一瞥，每一张照片都留住了一段具体的时光。</p>
-          <p>站点为纯静态页面，托管于 GitHub Pages，无需服务器或数据库即可免费访问。你可以直接修改本页文案、替换 <code>pic/</code> 中的照片，再运行一次生成脚本来更新整站。</p>
+          <p>这是一份关于远方与日常的光影档案。从山间晨雾、湖面晚霞，到小镇街巷与旅途中的偶然一瞥，每一张照片都留住了一段具体的时光；每一个目录，都是一次完整的出发。</p>
+          <p>站点按 <code>pic/</code> 中的目录索引自动编排，纯静态托管于 GitHub Pages，无需服务器或数据库。把新照片放进对应目录后运行生成脚本，即可更新整站；空目录会被自动忽略。</p>
         </div>
         <div class="about-card">
           <div class="about-card-top">
             <span class="brand-mark small">山</span>
             <div>
               <strong>山河行记</strong>
-              <small>Photography Portfolio</small>
+              <small>Photography Archive</small>
             </div>
           </div>
           <dl class="about-meta">
-            <div><dt>影像数量</dt><dd id="aboutCount">146 幅</dd></div>
-            <div><dt>时间跨度</dt><dd>2025.03 — 2026.12</dd></div>
+            <div><dt>目录数量</dt><dd id="aboutAlbums">115 个</dd></div>
+            <div><dt>影像数量</dt><dd id="aboutCount">819 幅</dd></div>
+            <div><dt>时间跨度</dt><dd id="aboutRange">2021 — 2026</dd></div>
             <div><dt>发布方式</dt><dd>GitHub Pages · 免费</dd></div>
           </dl>
         </div>
