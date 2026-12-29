@@ -444,10 +444,6 @@
       const target = active.offsetLeft - lbFilm.clientWidth / 2 + active.clientWidth / 2;
       lbFilm.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
     }
-    const qbtns = $("lbQuickGrid").querySelectorAll("button");
-    if (qbtns.length === list.length) {
-      qbtns.forEach((b, i) => b.classList.toggle("active", i === state.current));
-    }
     [state.current - 1, state.current + 1].forEach((i) => {
       const n = list[(i + list.length) % list.length];
       if (n) { const pre = new Image(); pre.src = n.large; }
@@ -463,67 +459,33 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
   }
 
-  async function shareCurrent() {
+  async function copyPhotoLink() {
     const p = state.list[state.current];
     if (!p) return;
     const album = albumById.get(p.album);
-    const url = location.href.split("#")[0] + (album ? `#album=${encodeURIComponent(album.id)}` : "");
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: `${p.title} · 山河行记`, url });
-        return;
-      } catch (e) { if (e && e.name === "AbortError") return; }
-    }
+    const url = location.href.split("#")[0] + (album ? `#album=${encodeURIComponent(album.id)}&photo=${p.id}` : `#photo=${p.id}`);
     try {
       await navigator.clipboard.writeText(url);
-      showToast("链接已复制到剪贴板");
+      showToast("照片链接已复制");
     } catch (e) {
       const ta = document.createElement("textarea");
       ta.value = url;
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); showToast("链接已复制到剪贴板"); }
+      try { document.execCommand("copy"); showToast("照片链接已复制"); }
       catch (err) { showToast("请手动复制地址栏链接"); }
       ta.remove();
     }
   }
 
-  let quickListKey = "";
-  function renderQuickGrid(list, key) {
-    $("lbQuickGrid").innerHTML = list.map((p, i) =>
-      `<button type="button" data-i="${i}" title="${i + 1}. ${esc(p.title || p.filename)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"><span>${String(i + 1).padStart(3, "0")}</span></button>`
-    ).join("");
-    quickListKey = key;
-    $("lbQuickGrid").querySelectorAll("button").forEach((b, i) =>
-      b.classList.toggle("active", i === state.current)
-    );
-  }
-
-  function openQuickNav() {
-    const key = state.list.map((p) => p.id).join(",");
-    if (key !== quickListKey) renderQuickGrid(state.list, key);
-    $("lbQuick").hidden = false;
-    $("lbJumpInput").value = "";
-    $("lbJumpInput").focus();
-    const grid = $("lbQuickGrid");
-    const active = grid.querySelector("button.active");
-    if (active) {
-      grid.scrollTop = Math.max(0, active.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
+  function setZoom100(on) {
+    $("lbStage").classList.toggle("zoom-100", on);
+    $("lbZoom100").classList.toggle("is-active", on);
+    $("lbZoom100").title = on ? "适应屏幕 (Z)" : "原图 100% (Z)";
+    if (on) {
+      $("lbStage").scrollTo(0, 0);
+      showToast("原图 100% · 可滚动查看");
     }
-  }
-
-  function closeQuickNav() {
-    $("lbQuick").hidden = true;
-  }
-
-  function jumpToNumber() {
-    const n = parseInt($("lbJumpInput").value, 10);
-    if (!Number.isFinite(n) || n < 1 || n > state.list.length) {
-      showToast(`请输入 1 – ${state.list.length} 之间的序号`);
-      return;
-    }
-    closeQuickNav();
-    showSlide(n - 1);
   }
 
   function toggleFullscreen() {
@@ -546,27 +508,21 @@
   function closeLightbox() {
     lightbox.hidden = true;
     document.body.classList.remove("lb-open");
-    closeQuickNav();
+    setZoom100(false);
     $("lbToast").hidden = true;
     lbImage.removeAttribute("src");
     lbBackdrop.removeAttribute("src");
+    if (location.hash.includes("&photo=") || location.hash.startsWith("#photo=")) {
+      const am = location.hash.match(/^#album=([^&]+)/);
+      history.replaceState(null, "", am ? `#album=${am[1]}` : "#archive");
+    }
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
   $("lbClose").addEventListener("click", closeLightbox);
   $("lbFullscreen").addEventListener("click", toggleFullscreen);
-  $("lbShare").addEventListener("click", shareCurrent);
-  $("lbQuickNav").addEventListener("click", () => ($("lbQuick").hidden ? openQuickNav() : closeQuickNav()));
-  $("lbQuickClose").addEventListener("click", closeQuickNav);
-  $("lbJumpGo").addEventListener("click", jumpToNumber);
-  $("lbJumpInput").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); jumpToNumber(); }
-    if (e.key === "Escape") { e.stopPropagation(); closeQuickNav(); }
-  });
-  $("lbQuickGrid").addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-i]");
-    if (btn) { closeQuickNav(); showSlide(Number(btn.dataset.i)); }
-  });
+  $("lbShare").addEventListener("click", copyPhotoLink);
+  $("lbZoom100").addEventListener("click", () => setZoom100(!$("lbStage").classList.contains("zoom-100")));
   $("lbPrev").addEventListener("click", () => showSlide(state.current - 1));
   $("lbNext").addEventListener("click", () => showSlide(state.current + 1));
   lbFilm.addEventListener("click", (e) => {
@@ -583,14 +539,13 @@
   });
   document.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
-    const quickOpen = !$("lbQuick").hidden;
-    if (e.key === "Escape") { quickOpen ? closeQuickNav() : closeLightbox(); return; }
+    if (e.key === "Escape") { closeLightbox(); return; }
     if (e.target && e.target.tagName === "INPUT") return;
     if (e.key === "ArrowLeft") showSlide(state.current - 1);
     if (e.key === "ArrowRight") showSlide(state.current + 1);
     if (e.key === "f" || e.key === "F") toggleFullscreen();
-    if (e.key === "s" || e.key === "S") shareCurrent();
-    if (e.key === "g" || e.key === "G") (quickOpen ? closeQuickNav() : openQuickNav());
+    if (e.key === "s" || e.key === "S") copyPhotoLink();
+    if (e.key === "z" || e.key === "Z") setZoom100(!$("lbStage").classList.contains("zoom-100"));
     if (e.key === "d" || e.key === "D") $("lbDownload").click();
   });
 
@@ -632,10 +587,31 @@
   }, { passive: true });
 
   function syncFromHash() {
-    const m = location.hash.match(/^#album=(.+)$/);
+    const m = location.hash.match(/^#album=([^&]+)(?:&photo=(\d+))?$/);
     if (m) {
       const id = decodeURIComponent(m[1]);
-      if (albumById.has(id)) { renderAlbumDetail(id, false); return; }
+      if (albumById.has(id)) {
+        renderAlbumDetail(id, false);
+        if (m[2]) {
+          const pid = Number(m[2]);
+          const photos = albumById.get(id).photoIds.map((k) => byId.get(k)).filter(Boolean);
+          const idx = photos.findIndex((p) => p.id === pid);
+          if (idx >= 0) openLightbox(idx, photos);
+        }
+        return;
+      }
+    }
+    const pm = location.hash.match(/^#photo=(\d+)$/);
+    if (pm) {
+      const p = byId.get(Number(pm[1]));
+      if (p && albumById.has(p.album)) {
+        const album = albumById.get(p.album);
+        const photos = album.photoIds.map((k) => byId.get(k)).filter(Boolean);
+        renderAlbumDetail(album.id, false);
+        const idx = photos.findIndex((x) => x.id === p.id);
+        if (idx >= 0) openLightbox(idx, photos);
+        return;
+      }
     }
     if (state.albumId) {
       state.albumId = null;
