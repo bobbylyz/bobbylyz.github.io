@@ -444,10 +444,86 @@
       const target = active.offsetLeft - lbFilm.clientWidth / 2 + active.clientWidth / 2;
       lbFilm.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
     }
+    const qbtns = $("lbQuickGrid").querySelectorAll("button");
+    if (qbtns.length === list.length) {
+      qbtns.forEach((b, i) => b.classList.toggle("active", i === state.current));
+    }
     [state.current - 1, state.current + 1].forEach((i) => {
       const n = list[(i + list.length) % list.length];
       if (n) { const pre = new Image(); pre.src = n.large; }
     });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $("lbToast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+  }
+
+  async function shareCurrent() {
+    const p = state.list[state.current];
+    if (!p) return;
+    const album = albumById.get(p.album);
+    const url = location.href.split("#")[0] + (album ? `#album=${encodeURIComponent(album.id)}` : "");
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${p.title} · 山河行记`, url });
+        return;
+      } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("链接已复制到剪贴板");
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("链接已复制到剪贴板"); }
+      catch (err) { showToast("请手动复制地址栏链接"); }
+      ta.remove();
+    }
+  }
+
+  let quickListKey = "";
+  function renderQuickGrid(list, key) {
+    $("lbQuickGrid").innerHTML = list.map((p, i) =>
+      `<button type="button" data-i="${i}" title="${i + 1}. ${esc(p.title || p.filename)}"><img src="${esc(p.thumb)}" alt="" loading="lazy"><span>${String(i + 1).padStart(3, "0")}</span></button>`
+    ).join("");
+    quickListKey = key;
+    $("lbQuickGrid").querySelectorAll("button").forEach((b, i) =>
+      b.classList.toggle("active", i === state.current)
+    );
+  }
+
+  function openQuickNav() {
+    const key = state.list.map((p) => p.id).join(",");
+    if (key !== quickListKey) renderQuickGrid(state.list, key);
+    $("lbQuick").hidden = false;
+    $("lbJumpInput").value = "";
+    $("lbJumpInput").focus();
+    const grid = $("lbQuickGrid");
+    const active = grid.querySelector("button.active");
+    if (active) {
+      grid.scrollTop = Math.max(0, active.offsetTop - grid.clientHeight / 2 + active.clientHeight / 2);
+    }
+  }
+
+  function closeQuickNav() {
+    $("lbQuick").hidden = true;
+  }
+
+  function jumpToNumber() {
+    const n = parseInt($("lbJumpInput").value, 10);
+    if (!Number.isFinite(n) || n < 1 || n > state.list.length) {
+      showToast(`请输入 1 – ${state.list.length} 之间的序号`);
+      return;
+    }
+    closeQuickNav();
+    showSlide(n - 1);
   }
 
   function toggleFullscreen() {
@@ -470,6 +546,8 @@
   function closeLightbox() {
     lightbox.hidden = true;
     document.body.classList.remove("lb-open");
+    closeQuickNav();
+    $("lbToast").hidden = true;
     lbImage.removeAttribute("src");
     lbBackdrop.removeAttribute("src");
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -477,6 +555,18 @@
 
   $("lbClose").addEventListener("click", closeLightbox);
   $("lbFullscreen").addEventListener("click", toggleFullscreen);
+  $("lbShare").addEventListener("click", shareCurrent);
+  $("lbQuickNav").addEventListener("click", () => ($("lbQuick").hidden ? openQuickNav() : closeQuickNav()));
+  $("lbQuickClose").addEventListener("click", closeQuickNav);
+  $("lbJumpGo").addEventListener("click", jumpToNumber);
+  $("lbJumpInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); jumpToNumber(); }
+    if (e.key === "Escape") { e.stopPropagation(); closeQuickNav(); }
+  });
+  $("lbQuickGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-i]");
+    if (btn) { closeQuickNav(); showSlide(Number(btn.dataset.i)); }
+  });
   $("lbPrev").addEventListener("click", () => showSlide(state.current - 1));
   $("lbNext").addEventListener("click", () => showSlide(state.current + 1));
   lbFilm.addEventListener("click", (e) => {
@@ -493,10 +583,15 @@
   });
   document.addEventListener("keydown", (e) => {
     if (lightbox.hidden) return;
-    if (e.key === "Escape") closeLightbox();
+    const quickOpen = !$("lbQuick").hidden;
+    if (e.key === "Escape") { quickOpen ? closeQuickNav() : closeLightbox(); return; }
+    if (e.target && e.target.tagName === "INPUT") return;
     if (e.key === "ArrowLeft") showSlide(state.current - 1);
     if (e.key === "ArrowRight") showSlide(state.current + 1);
     if (e.key === "f" || e.key === "F") toggleFullscreen();
+    if (e.key === "s" || e.key === "S") shareCurrent();
+    if (e.key === "g" || e.key === "G") (quickOpen ? closeQuickNav() : openQuickNav());
+    if (e.key === "d" || e.key === "D") $("lbDownload").click();
   });
 
   let touchX = null;

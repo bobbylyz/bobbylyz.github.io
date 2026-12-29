@@ -6,7 +6,7 @@
   <title>山河行记 · 摄影目录索引</title>
   <meta name="description" content="山河行记 — 按拍摄目录索引编排的旅行与风光摄影档案，记录山野、水色与途中的光影。" />
   <meta name="theme-color" content="#17191a" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229b" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261229c" />
 </head>
 <body>
   <header class="site-header" id="header">
@@ -161,9 +161,15 @@
         <button class="lb-icon" id="lbFullscreen" type="button" title="全屏 (F)" aria-label="全屏">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
         </button>
-        <a class="lb-icon" id="lbDownload" href="#" download title="下载此图" aria-label="下载此图">
+        <button class="lb-icon" id="lbShare" type="button" title="分享 (S)" aria-label="分享">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8 15.7 6.2M8.3 13.2l7.4 4.6"/></svg>
+        </button>
+        <a class="lb-icon" id="lbDownload" href="#" download title="下载此图 (D)" aria-label="下载此图">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
         </a>
+        <button class="lb-icon" id="lbQuickNav" type="button" title="快速跳转 (G)" aria-label="快速跳转">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21"/></svg>
+        </button>
         <button class="lb-icon" id="lbClose" type="button" title="关闭 (Esc)" aria-label="关闭">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
         </button>
@@ -178,9 +184,21 @@
       <div class="lb-info"><span class="lb-info-dot" aria-hidden="true"></span><span id="lbInfoText"></span></div>
       <div class="lb-film" id="lbFilm" aria-label="缩略图导航"></div>
     </div>
+    <div class="lb-quick" id="lbQuick" hidden>
+      <div class="lb-quick-bar">
+        <span>光圈快捷导航</span>
+        <input id="lbJumpInput" type="number" min="1" placeholder="输入序号跳转" aria-label="输入照片序号" />
+        <button id="lbJumpGo" type="button">前往</button>
+        <button id="lbQuickClose" class="lb-icon" type="button" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="lb-quick-grid" id="lbQuickGrid"></div>
+    </div>
+    <div class="lb-toast" id="lbToast" hidden></div>
   </div>
 
   <script src="data/photos.js"></script>
-  <script src="assets/js/app.js?v=20261229b"></script>
+  <script src="assets/js/app.js?v=20261229c"></script>
 </body>
 </html>
