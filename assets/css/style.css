@@ -58,7 +58,6 @@ button { font: inherit; color: inherit; }
   font-family: var(--serif);
   font-size: 18px;
 }
-.brand-mark.small { width: 40px; height: 40px; font-size: 21px; color: var(--accent); border-color: var(--accent); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text strong { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: .14em; }
 .brand-text small { font-size: 10px; letter-spacing: .22em; opacity: .68; margin-top: 3px; }
@@ -450,20 +449,9 @@ button { font: inherit; color: inherit; }
   margin: 0 auto;
   padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 64px);
   display: grid;
-  grid-template-columns: 1.4fr .8fr;
-  gap: clamp(36px, 7vw, 100px);
-  align-items: center;
+  grid-template-columns: 1fr;
 }
-.about-copy p { color: var(--muted); line-height: 2; font-size: 16px; max-width: 620px; }
-.about-card { background: var(--surface); border: 1px solid var(--line); padding: 32px; }
-.about-card-top { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-.about-card-top strong { display: block; font-family: var(--serif); font-size: 20px; letter-spacing: .1em; }
-.about-card-top small { display: block; font-size: 11px; letter-spacing: .18em; color: var(--muted); margin-top: 4px; }
-.about-meta { margin: 0; padding-top: 10px; }
-.about-meta > div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
-.about-meta > div:last-child { border: 0; }
-.about-meta dt { color: var(--muted); }
-.about-meta dd { margin: 0; font-weight: 500; }
+.about-copy p { color: var(--muted); line-height: 2; font-size: 16px; max-width: 720px; }
 
 /* Footer */
 .site-footer {

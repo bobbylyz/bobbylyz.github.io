@@ -51,9 +51,6 @@
   $("statCount").textContent = data.count || all.length;
   $("statYears").textContent = (data.years || []).length;
   $("heroKicker").textContent = `${data.dateRange} · A VISUAL ARCHIVE`;
-  $("aboutAlbums").textContent = `${albums.length} 个`;
-  $("aboutCount").textContent = `${all.length} 幅`;
-  $("aboutRange").textContent = data.dateRange || "";
   $("year").textContent = new Date().getFullYear();
   $("heroBg").style.backgroundImage = 'url("assets/hero.jpg")';
 
