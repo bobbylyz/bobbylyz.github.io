@@ -6,6 +6,8 @@
 
   const all = data.photos;
   const albums = data.albums;
+  const videos = (window.PORTFOLIO_VIDEOS && Array.isArray(window.PORTFOLIO_VIDEOS.videos))
+    ? window.PORTFOLIO_VIDEOS.videos : [];
   const byId = new Map(all.map((p) => [p.id, p]));
   const albumById = new Map(albums.map((a) => [a.id, a]));
   albums.forEach((a, i) => { a.index = i + 1; });
@@ -53,7 +55,7 @@
   $("statAlbums") && ($("statAlbums").textContent = albums.length);
   $("statCount") && ($("statCount").textContent = all.length);
   $("statYears") && ($("statYears").textContent = (data.years || []).length);
-  $("heroStats").textContent = `${data.dateRange} · ${albums.length} 个目录 · ${all.length} 张`;
+  $("heroStats").textContent = `${data.dateRange} · ${albums.length} 个目录 · ${all.length} 张` + (videos.length ? ` · ${videos.length} 个视频` : "");
   $("worksCount").textContent = `共 ${all.length} 张`;
   $("aboutAlbums").textContent = `${albums.length} 个`;
   $("aboutCount").textContent = `${all.length} 幅`;
@@ -335,15 +337,50 @@
     $("empty").hidden = list.length > 0;
   }
 
+  function renderVideosView() {
+    const el = $("videoGrid");
+    el.innerHTML = "";
+    const list = videos.slice().sort((a, b) => {
+      const da = a.date || "", db = b.date || "";
+      if (da !== db) return da ? (db ? db.localeCompare(da) : -1) : 1;
+      return (a.id || 0) - (b.id || 0);
+    });
+    list.forEach((v, i) => {
+      const card = document.createElement("a");
+      card.className = "video-card";
+      card.href = v.url || "#";
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.style.animationDelay = `${Math.min(i, 12) * 30}ms`;
+      const no = String(v.id || i + 1).padStart(2, "0");
+      card.innerHTML = `
+        <span class="video-cover">
+          ${v.cover ? `<img src="${esc(v.cover)}" alt="" loading="${i < 12 ? "eager" : "lazy"}" decoding="async" referrerpolicy="no-referrer" />` : ""}
+          <span class="video-play" aria-hidden="true">▶</span>
+          <span class="video-no">${no}</span>
+          ${v.duration ? `<span class="video-dur">${esc(v.duration)}</span>` : ""}
+        </span>
+        <span class="video-info">
+          <span class="video-title">${esc(v.title || "未命名视频")}</span>
+          <span class="video-meta">${esc(v.date || "抖音作品")}${v.plays ? " · " + esc(v.plays) + " 播放" : ""}</span>
+          <span class="video-link">在抖音观看 ↗</span>
+        </span>`;
+      el.appendChild(card);
+    });
+    $("videoCount").textContent = `共 ${videos.length} 个视频`;
+    $("videoEmpty").hidden = videos.length > 0;
+  }
+
   function renderArchive() {
     document.querySelector(".hero").hidden = false;
     header.classList.toggle("scrolled", window.scrollY > 40);
     $("archive").hidden = false;
     $("albumDetail").hidden = true;
     $("allView").hidden = state.view !== "all";
-    $("indexLayout").hidden = state.view === "all";
+    $("indexLayout").hidden = !(state.view === "index" || state.view === "cards");
     $("indexView").hidden = state.view !== "index";
     $("cardsView").hidden = state.view !== "cards";
+    $("videosView").hidden = state.view !== "videos";
     document.querySelectorAll("#viewTabs .tab").forEach((t) => {
       const active = t.dataset.view === state.view;
       t.classList.toggle("active", active);
@@ -351,7 +388,8 @@
     });
     if (state.view === "all") renderAllView();
     else if (state.view === "index") renderIndexView();
-    else renderCardsView();
+    else if (state.view === "cards") renderCardsView();
+    else renderVideosView();
   }
 
   // Album detail
@@ -583,6 +621,10 @@
   });
   document.querySelector('.nav a[data-nav="index"]').addEventListener("click", () => {
     state.view = "index";
+    renderArchive();
+  });
+  document.querySelector('.nav a[data-nav="videos"]').addEventListener("click", () => {
+    state.view = "videos";
     renderArchive();
   });
   $("searchInput").addEventListener("input", (e) => {

@@ -6,7 +6,7 @@
   <title>山河行记 · 摄影作品档案</title>
   <meta name="description" content="山河行记 — 记录山野、水色与途中的光影，115 个目录、819 幅影像的旅行与风光摄影档案。" />
   <meta name="theme-color" content="#000000" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261230g" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261230i" />
 </head>
 <body>
   <header class="site-header" id="header">
@@ -20,6 +20,7 @@
     <nav class="nav" aria-label="主导航">
       <a href="#archive">全部作品</a>
       <a href="#archive" data-nav="index">目录索引</a>
+      <a href="#archive" data-nav="videos">视频</a>
       <a href="#about">关于</a>
     </nav>
   </header>
@@ -49,6 +50,7 @@
           <button type="button" class="tab active" data-view="all" role="tab" aria-selected="true">瀑布流视图</button>
           <button type="button" class="tab" data-view="index" role="tab" aria-selected="false">目录索引</button>
           <button type="button" class="tab" data-view="cards" role="tab" aria-selected="false">相册墙</button>
+          <button type="button" class="tab" data-view="videos" role="tab" aria-selected="false">视频</button>
         </div>
       </div>
 
@@ -91,6 +93,18 @@
           <div id="cardsView" class="view-panel" hidden></div>
           <div class="empty" id="albumEmpty" hidden>没有匹配的目录，试试其他关键词或年份。</div>
         </div>
+      </div>
+
+      <div id="videosView" class="view-panel" hidden>
+        <div class="videos-head">
+          <div>
+            <p class="eyebrow">VIDEO</p>
+            <h2>视频</h2>
+          </div>
+          <span class="videos-count" id="videoCount">共 0 个视频</span>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="empty" id="videoEmpty" hidden>暂无视频。</div>
       </div>
     </section>
 
@@ -175,6 +189,7 @@
   </div>
 
   <script src="data/photos.js"></script>
-  <script src="assets/js/app.js?v=20261230h"></script>
+  <script src="data/videos.js"></script>
+  <script src="assets/js/app.js?v=20261230i"></script>
 </body>
 </html>
