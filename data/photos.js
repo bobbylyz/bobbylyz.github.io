@@ -113,13 +113,12 @@ window.PORTFOLIO_DATA = {
       "endDate": "2026-11-17",
       "year": "2026",
       "month": "2026-11",
-      "count": 3,
-      "cover": "assets/thumbs/194.jpg",
-      "coverLarge": "assets/large/194.jpg",
+      "count": 2,
+      "cover": "assets/thumbs/195.jpg",
+      "coverLarge": "assets/large/195.jpg",
       "coverW": 640,
       "coverH": 359,
       "photoIds": [
-        194,
         195,
         196
       ]
@@ -132,14 +131,15 @@ window.PORTFOLIO_DATA = {
       "endDate": "2026-11-08",
       "year": "2026",
       "month": "2026-11",
-      "count": 2,
+      "count": 3,
       "cover": "assets/thumbs/197.jpg",
       "coverLarge": "assets/large/197.jpg",
       "coverW": 640,
       "coverH": 359,
       "photoIds": [
         197,
-        198
+        198,
+        194
       ]
     },
     {
@@ -6352,7 +6352,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       "id": 194,
-      "title": "火凤线 · 全景长卷",
+      "title": "番禺榄核镇星海故里 · 全景长卷",
       "date": "2026-11-08",
       "year": "2026",
       "month": "202611",
@@ -6365,9 +6365,9 @@ window.PORTFOLIO_DATA = {
       "width": 4034,
       "height": 2262,
       "filename": "IMG_20261108_150513-Pano.jpg",
-      "source": "20261117 火凤线/IMG_20261108_150513-Pano.jpg",
-      "album": "a006",
-      "albumName": "火凤线"
+      "source": "20261108 番禺榄核镇星海故里/IMG_20261108_150513-Pano.jpg",
+      "album": "a007",
+      "albumName": "番禺榄核镇星海故里"
     },
     {
       "id": 195,

@@ -604,6 +604,15 @@
     renderAllView();
   });
   $("backToIndex").addEventListener("click", closeAlbum);
+
+  // 后台管理隐形入口：只在管理员知道的组合键下跳转，页面不渲染任何可见入口
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && String(e.key).toLowerCase() === "m") {
+      e.preventDefault();
+      location.href = "admin.html";
+    }
+  });
+
   window.addEventListener("hashchange", syncFromHash);
   window.addEventListener("scroll", () => {
     header.classList.toggle("scrolled", window.scrollY > 40);
