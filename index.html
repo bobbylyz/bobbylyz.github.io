@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山河行记 · 摄影作品档案</title>
-  <meta name="description" content="山河行记 — 记录山野、水色与途中的光影，115 个目录、819 幅影像的旅行与风光摄影档案。" />
+  <title>山河行记 · 影像作品档案</title>
+  <meta name="description" content="山河行记 — 记录山野、水色与途中的光影，照片与视频两大影像档案。" />
   <meta name="theme-color" content="#000000" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261230i" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20261231c" />
 </head>
 <body>
   <header class="site-header" id="header">
@@ -14,13 +14,12 @@
       <span class="brand-mark">山</span>
       <span class="brand-text">
         <strong>山河行记</strong>
-        <small>SHANHE · PHOTO ARCHIVE</small>
+        <small>SHANHE · ARCHIVE</small>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
-      <a href="#archive">全部作品</a>
-      <a href="#archive" data-nav="index">目录索引</a>
-      <a href="#archive" data-nav="videos">视频</a>
+      <a href="#archive" data-category="photo" class="active">照片</a>
+      <a href="#archive" data-category="video">视频</a>
       <a href="#about">关于</a>
     </nav>
   </header>
@@ -41,16 +40,26 @@
     </section>
 
     <section class="archive" id="archive">
+      <div class="category-switch" id="categorySwitch" role="tablist" aria-label="影像类别">
+        <button type="button" class="category-btn active" data-category="photo" role="tab" aria-selected="true">
+          <span class="cat-no">01</span>
+          <span class="cat-body"><strong>照片</strong><small id="catPhotoMeta">115 个目录 · 819 幅</small></span>
+        </button>
+        <button type="button" class="category-btn" data-category="video" role="tab" aria-selected="false">
+          <span class="cat-no">02</span>
+          <span class="cat-body"><strong>视频</strong><small id="catVideoMeta">52 个目录 · 54 张封面</small></span>
+        </button>
+      </div>
+
       <div class="works-head">
         <div class="works-head-left">
-          <h2>全部作品</h2>
+          <h2 id="sectionTitle">照片 · 全部作品</h2>
           <span class="works-count" id="worksCount">共 819 张</span>
         </div>
         <div class="view-switch" id="viewTabs" role="tablist" aria-label="浏览方式">
           <button type="button" class="tab active" data-view="all" role="tab" aria-selected="true">瀑布流视图</button>
           <button type="button" class="tab" data-view="index" role="tab" aria-selected="false">目录索引</button>
           <button type="button" class="tab" data-view="cards" role="tab" aria-selected="false">相册墙</button>
-          <button type="button" class="tab" data-view="videos" role="tab" aria-selected="false">视频</button>
         </div>
       </div>
 
@@ -94,18 +103,6 @@
           <div class="empty" id="albumEmpty" hidden>没有匹配的目录，试试其他关键词或年份。</div>
         </div>
       </div>
-
-      <div id="videosView" class="view-panel" hidden>
-        <div class="videos-head">
-          <div>
-            <p class="eyebrow">VIDEO</p>
-            <h2>视频</h2>
-          </div>
-          <span class="videos-count" id="videoCount">共 0 个视频</span>
-        </div>
-        <div class="video-grid" id="videoGrid"></div>
-        <div class="empty" id="videoEmpty" hidden>暂无视频。</div>
-      </div>
     </section>
 
     <section class="album-detail" id="albumDetail" hidden>
@@ -116,6 +113,7 @@
         </div>
         <div class="album-head" id="albumHead"></div>
         <div class="album-pager" id="albumPager"></div>
+        <div class="clip-list" id="clipList" hidden></div>
         <div class="masonry album-masonry" id="albumGallery" aria-live="polite"></div>
       </div>
     </section>
@@ -125,19 +123,21 @@
         <div class="about-copy">
           <p class="eyebrow">ABOUT</p>
           <h2>关于这本影像集</h2>
-          <p>这是一份关于远方与日常的光影档案。从山间晨雾、湖面晚霞，到小镇街巷与旅途中的偶然一瞥，每一张照片都留住了一段具体的时光；每一个目录，都是一次完整的出发。</p>
+          <p>这是一份关于远方与日常的光影档案。从山间晨雾、湖面晚霞，到小镇街巷与旅途中的偶然一瞥，每一张照片、每一段视频都留住了一段具体的时光；每一个目录，都是一次完整的出发。</p>
         </div>
         <div class="about-card">
           <div class="about-card-top">
             <span class="brand-mark small">山</span>
             <div>
               <strong>山河行记</strong>
-              <small>Photography Archive</small>
+              <small>Photo &amp; Video Archive</small>
             </div>
           </div>
           <dl class="about-meta">
-            <div><dt>目录数量</dt><dd id="aboutAlbums">115 个</dd></div>
+            <div><dt>照片目录</dt><dd id="aboutAlbums">115 个</dd></div>
             <div><dt>影像数量</dt><dd id="aboutCount">819 幅</dd></div>
+            <div><dt>视频目录</dt><dd id="aboutVideoAlbums">52 个</dd></div>
+            <div><dt>视频封面</dt><dd id="aboutVideoCount">54 张</dd></div>
             <div><dt>时间跨度</dt><dd id="aboutRange">2021 — 2026</dd></div>
           </dl>
         </div>
@@ -188,8 +188,34 @@
     <div class="lb-toast" id="lbToast" hidden></div>
   </div>
 
+  <div class="video-player" id="videoPlayer" role="dialog" aria-modal="true" aria-label="视频播放" hidden>
+    <div class="vp-top">
+      <div class="vp-title">
+        <strong id="vpTitle"></strong>
+        <span id="vpMeta"></span>
+      </div>
+      <button class="lb-icon" id="vpClose" type="button" title="关闭 (Esc)" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="vp-body">
+      <div class="vp-stage">
+        <video id="vpVideo" controls playsinline preload="metadata"></video>
+        <div class="vp-fallback" id="vpFallback" hidden>
+          <strong>视频文件暂不可播放</strong>
+          <p>当前站点仅包含封面缩略图；可点击下方链接前往抖音观看，本地预览还可读取 <code>avi/</code> 中的视频。</p>
+        </div>
+      </div>
+      <aside class="vp-aside">
+        <p class="vp-kicker">VIDEO CLIPS</p>
+        <div class="vp-clips" id="vpClips"></div>
+        <p class="vp-hint" id="vpLinkHint"></p>
+      </aside>
+    </div>
+  </div>
+
   <script src="data/photos.js"></script>
-  <script src="data/videos.js"></script>
-  <script src="assets/js/app.js?v=20261230i"></script>
+  <script src="data/video-catalog.js"></script>
+  <script src="assets/js/app.js?v=20261231c"></script>
 </body>
 </html>
