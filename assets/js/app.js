@@ -404,7 +404,6 @@
     else if (state.sort === "desc") list.sort((a, b) => b.date.localeCompare(a.date) || a.id - b.id);
     else list = shuffle(list);
     fillGallery($("masonry"), list, c.kind);
-    $("worksCount").textContent = `共 ${c.items.length} ${c.unit}`;
     $("resultCount").textContent = `${list.length} / ${c.items.length} ${c.kind === "video" ? "张" : "幅"}`;
     $("empty").hidden = list.length > 0;
   }
@@ -420,7 +419,6 @@
     $("indexView").hidden = state.view !== "index";
     $("cardsView").hidden = state.view !== "cards";
     $("sectionTitle").textContent = `${c.label} · ${state.view === "all" ? "全部作品" : state.view === "index" ? "目录索引" : "相册墙"}`;
-    $("worksCount").textContent = `共 ${c.items.length} ${c.unit}`;
     document.querySelectorAll("#categorySwitch .category-btn").forEach((b) => {
       const on = b.dataset.category === state.category;
       b.classList.toggle("active", on);
