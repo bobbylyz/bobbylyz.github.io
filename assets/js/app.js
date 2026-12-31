@@ -64,7 +64,7 @@
 
   const state = {
     category: "photo",
-    view: "all",
+    view: "cards",
     query: "",
     year: "all",
     month: "",
