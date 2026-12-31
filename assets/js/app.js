@@ -100,7 +100,7 @@
 
   // Header & static info
   $("catPhotoMeta").textContent = `${photoAlbums.length} 个目录 · ${photoAll.length} 幅`;
-  $("catVideoMeta").textContent = `${catalogs.video.albums.length} 个目录 · ${catalogs.video.items.length} 张封面`;
+  $("catVideoMeta").textContent = `${catalogs.video.albums.length} 个目录`;
   $("heroStats").textContent = `${photoData.dateRange} · ${photoAlbums.length} 个目录 · ${photoAll.length} 张 · ${catalogs.video.albums.length} 个视频目录`;
   $("aboutAlbums").textContent = `${photoAlbums.length} 个`;
   $("aboutCount").textContent = `${photoAll.length} 幅`;
