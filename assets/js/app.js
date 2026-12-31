@@ -119,7 +119,8 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "rail-item" + (key === "未分类" ? " uncat" : "") + (state.year === key ? " active" : "");
-      btn.innerHTML = `<strong>${label}</strong><small>${s.albums} 卷 · ${s.photos} ${c.kind === "video" ? "段" : "幅"}</small>`;
+      const sub = c.kind === "video" ? `${s.albums} 卷` : `${s.albums} 卷 · ${s.photos} 幅`;
+      btn.innerHTML = `<strong>${label}</strong><small>${sub}</small>`;
       btn.addEventListener("click", () => {
         state.year = state.year === key ? "all" : key;
         state.month = "";
@@ -160,7 +161,7 @@
     const c = active();
     const sel = $("albumSelect");
     sel.innerHTML = '<option value="all">全部目录</option>' +
-      c.albums.map((a) => `<option value="${esc(a.id)}">${String(a.index).padStart(3, "0")} · ${esc(a.name)} (${a.count})</option>`).join("");
+      c.albums.map((a) => `<option value="${esc(a.id)}">${String(a.index).padStart(3, "0")} · ${esc(a.name)}${c.kind === "photo" ? ` (${a.count})` : ""}</option>`).join("");
     sel.value = state.albumFilter;
   }
 
@@ -293,12 +294,15 @@
       block.id = `year-${key}`;
       const heading = document.createElement("div");
       heading.className = "year-heading";
-      heading.innerHTML = `<span class="year-num">${esc(key)}</span><span class="year-meta">${items.length} 个目录 · ${photos} ${c.kind === "video" ? "段视频" : "幅影像"}${state.month ? " · " + fmtDate(state.month) : ""}</span>`;
+      const meta = c.kind === "video"
+        ? `${items.length} 个目录`
+        : `${items.length} 个目录 · ${photos} 幅影像`;
+      heading.innerHTML = `<span class="year-num">${esc(key)}</span><span class="year-meta">${meta}${state.month ? " · " + fmtDate(state.month) : ""}</span>`;
       block.appendChild(heading);
       items.forEach((a) => {
         const row = document.createElement("button");
         row.type = "button";
-        row.className = "index-row";
+        row.className = "index-row" + (c.kind === "video" ? " video-row" : "");
         const links = c.kind === "video" ? (a.urls || (a.url ? [a] : [])) : [];
         const linkHtml = links.length
           ? `<span class="row-links">${links.map((u, i) => `<span class="row-link" data-url="${esc(u.directUrl || u.url)}" title="打开抖音视频：${esc(u.name || a.name)}">抖音${links.length > 1 ? " " + (i + 1) : ""} ↗</span>`).join("")}</span>`
@@ -308,7 +312,7 @@
           <span class="row-date">${esc(fmtDate(a.date))}</span>
           <span class="row-thumb"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async" />${c.kind === "video" ? '<span class="row-play" aria-hidden="true">▶</span>' : ""}</span>
           <span class="row-main"><span class="row-name">${esc(a.name)}</span><span class="row-dir">${esc(a.dir)}</span></span>
-          <span class="row-count">${a.count} ${c.kind === "video" ? "段" : "幅"}</span>
+          ${c.kind === "photo" ? `<span class="row-count">${a.count} 幅</span>` : ""}
           ${linkHtml}`;
         row.addEventListener("click", (e) => {
           const lk = e.target.closest(".row-link");
@@ -342,7 +346,7 @@
         <span class="album-cover">
           <img src="${esc(a.cover)}" alt="${esc(a.name)}" loading="${i < 12 ? "eager" : "lazy"}" decoding="async" />
           ${c.kind === "video" ? '<span class="album-play" aria-hidden="true">▶</span>' : ""}
-          <span class="album-count">${a.count} ${c.kind === "video" ? "段" : "幅"}</span>
+          ${c.kind === "photo" ? `<span class="album-count">${a.count} 幅</span>` : ""}
           ${linkHtml}
         </span>
         <span class="album-info">

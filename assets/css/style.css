@@ -327,6 +327,7 @@ button { font: inherit; color: inherit; }
   transition: background .2s, padding-left .2s;
 }
 .index-row:hover { background: rgba(201,165,88,.09); padding-left: 16px; }
+.index-row.video-row { grid-template-columns: 40px 108px 96px minmax(0, 1fr) auto; }
 .row-no { font-family: var(--mono); font-size: 14px; color: var(--faint); }
 .row-date { font-family: var(--mono); font-size: 15px; color: var(--muted); white-space: nowrap; }
 .row-thumb { width: 96px; height: 60px; overflow: hidden; background: var(--surface-2); display: block; }
@@ -656,7 +657,7 @@ body.lb-open { overflow: hidden; }
   .lb-title strong { font-size: 15px; }
   .lb-title span { font-size: 11px; }
   .lb-film button { width: 58px; height: 40px; }
-  .index-row { grid-template-columns: 88px 58px minmax(0, 1fr) auto; gap: 10px; }
+  .index-row, .index-row.video-row { grid-template-columns: 88px 58px minmax(0, 1fr) auto; gap: 10px; }
   .index-row .row-no, .index-row .row-dir, .index-row .row-arrow, .index-row .row-links { display: none; }
   .row-thumb { width: 58px; height: 44px; }
   .row-name { font-size: 16px; }
