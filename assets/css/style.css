@@ -774,11 +774,9 @@ body.lb-open { overflow: hidden; }
   font-family: var(--mono); font-size: 10px; letter-spacing: .06em; white-space: nowrap;
   background: rgba(0,0,0,.78); color: var(--accent);
   border: 1px solid rgba(201,165,88,.45); padding: 3px 7px;
-  opacity: 0; transition: opacity .2s, background .2s, color .2s;
+  transition: background .2s, color .2s;
 }
-.video-item:hover .video-douyin-link { opacity: 1; }
-.video-douyin-link:hover { background: var(--accent); color: #000; opacity: 1; }
-@media (hover: none) { .video-douyin-link { opacity: .9; } }
+.video-douyin-link:hover { background: var(--accent); color: #000; }
 .row-thumb { position: relative; }
 .row-play, .album-play {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);

@@ -89,7 +89,6 @@
 
   const header = $("header");
   const lightbox = $("lightbox");
-  const videoPlayer = $("videoPlayer");
   const lbImage = $("lbImage");
   const lbTitle = $("lbTitle");
   const lbMeta = $("lbMeta");
@@ -236,18 +235,13 @@
         overlay.innerHTML = `<strong>${esc(p.title)}</strong><small>${esc(p.date || "珍藏影像")} · ${esc(p.albumName || "")}</small>`;
         card.append(img, overlay);
         if (kind === "video") {
-          const badge = document.createElement("span");
-          badge.className = "video-badge";
-          badge.innerHTML = `<span class="video-badge-play" aria-hidden="true">▶</span>` +
-            (p.clipCount > 1 ? `<span class="video-badge-count">${p.clipCount} 段</span>` : "");
-          card.appendChild(badge);
           const direct = p.directUrl || p.url || "";
           if (direct) {
             const link = document.createElement("span");
             link.className = "video-douyin-link";
             link.dataset.url = direct;
             link.textContent = "抖音 ↗";
-            link.title = `直接播放：${p.title}`;
+            link.title = `播放视频：${p.title}`;
             card.appendChild(link);
           }
         }
@@ -480,8 +474,7 @@
       : fmtDate(a.date);
     const facts = c.kind === "video"
       ? `<span>拍摄日期 <strong>${esc(range)}</strong></span>
-         <span>视频片段 <strong>${a.count} 段</strong></span>
-         <span>封面缩略图 <strong>${a.thumbCount || a.itemIds.length} 张</strong></span>`
+         <span>在线播放 <strong>抖音视频</strong></span>`
       : `<span>拍摄日期 <strong>${esc(range)}</strong></span>
          <span>影像数量 <strong>${a.count} 幅</strong></span>`;
     $("albumHead").innerHTML = `
@@ -515,34 +508,19 @@
     };
     pager.append(pagerBtn(next, "下一目录 →"), pagerBtn(prev, "← 上一目录"));
 
+    // Video directories show only the cover and online playback links; no local mp4 file list.
     const clipList = $("clipList");
     clipList.innerHTML = "";
-    if (c.kind === "video" && a.files && a.files.length) {
-      clipList.hidden = false;
-      const title = document.createElement("p");
-      title.className = "clip-list-title";
-      title.textContent = `视频片段 · ${a.files.length} 段`;
-      clipList.appendChild(title);
-      const grid = document.createElement("div");
-      grid.className = "clip-grid";
-      a.files.forEach((f, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "clip-btn";
-        btn.innerHTML = `<span class="clip-play" aria-hidden="true">▶</span><span class="clip-name">${esc(f.name)}</span><span class="clip-size">${f.sizeMB ? f.sizeMB + " MB" : ""}</span>`;
-        btn.addEventListener("click", () => {
-          const item = c.byId.get(a.itemIds[0]);
-          if (item) playVideoItem(item, i);
-        });
-        grid.appendChild(btn);
-      });
-      clipList.appendChild(grid);
+    clipList.hidden = true;
+    const gallery = $("albumGallery");
+    if (c.kind === "video") {
+      gallery.innerHTML = "";
+      gallery.hidden = true;
     } else {
-      clipList.hidden = true;
+      gallery.hidden = false;
+      const items = (a.photoIds || []).map((pid) => c.byId.get(pid)).filter(Boolean);
+      fillGallery(gallery, items, c.kind);
     }
-
-    const items = (a.itemIds || a.photoIds || []).map((pid) => c.byId.get(pid)).filter(Boolean);
-    fillGallery($("albumGallery"), items, c.kind);
     if (pushHash) {
       const key = c.kind === "video" ? "valbum" : "album";
       history.replaceState(null, "", `#${key}=${encodeURIComponent(id)}`);
@@ -703,10 +681,6 @@
     $("lbFullscreen").title = on ? "退出全屏 (F)" : "全屏 (F)";
   });
   document.addEventListener("keydown", (e) => {
-    if (!videoPlayer.hidden) {
-      if (e.key === "Escape") { closeVideoPlayer(); return; }
-      return;
-    }
     if (lightbox.hidden) return;
     if (e.key === "Escape") { closeLightbox(); return; }
     if (e.target && e.target.tagName === "INPUT") return;
@@ -727,153 +701,17 @@
     touchX = null;
   }, { passive: true });
 
-  // Video player
-  const vpVideo = $("vpVideo");
-  const vpFallback = $("vpFallback");
-  let localVideoReady = null;
-
-  // Probe once whether ../avi/ mp4 files are reachable (local preview vs published site).
-  async function detectLocalVideo() {
-    if (localVideoReady !== null) return localVideoReady;
-    const sample = catalogs.video.items.find((i) => i.files && i.files[0]);
-    const path = sample && sample.files[0].path;
-    if (!path) { localVideoReady = false; return false; }
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 1500);
-      const r = await fetch(path, { method: "HEAD", signal: ctrl.signal });
-      clearTimeout(timer);
-      localVideoReady = r.ok && Number(r.headers.get("content-length") || 1) > 0;
-    } catch (e) {
-      localVideoReady = false;
-    }
-    return localVideoReady;
-  }
-
+  // Video playback: open the matching Douyin link directly (no local mp4 player).
   function clipLink(item, clipIndex) {
     const f = item && item.files && item.files[clipIndex || 0];
     return (f && (f.directUrl || f.url)) || (item && (item.directUrl || item.url)) || "";
   }
 
-  // One click on a thumbnail: play the local mp4 immediately, or jump straight to the video link.
-  async function playVideoItem(item, clipIndex) {
+  function playVideoItem(item, clipIndex) {
     if (!item) return;
-    const idx = clipIndex || 0;
-    const ready = localVideoReady === null ? await detectLocalVideo() : localVideoReady;
-    if (!ready) {
-      const url = clipLink(item, idx);
-      if (url) { window.open(url, "_blank", "noopener,noreferrer"); return; }
-    }
-    openVideoPlayer(item, idx);
+    const url = clipLink(item, clipIndex);
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
   }
-
-  function autoplayVideo() {
-    const p = vpVideo.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        vpVideo.muted = true;
-        const p2 = vpVideo.play();
-        if (p2 && typeof p2.catch === "function") p2.catch(() => {});
-      });
-    }
-  }
-
-  function loadVideoClip(clipIndex) {
-    const item = state.videoItem;
-    if (!item) return;
-    const files = item.files || (item.video ? [{ name: item.video.split("/").pop(), path: item.video, sizeMB: 0 }] : []);
-    state.videoClip = Math.max(0, Math.min(clipIndex, files.length - 1));
-    const f = files[state.videoClip];
-    document.querySelectorAll("#vpClips .clip-btn").forEach((b, i) => b.classList.toggle("active", i === state.videoClip));
-    if (!f || !f.path) {
-      vpVideo.removeAttribute("src");
-      vpFallback.hidden = false;
-      return;
-    }
-    vpFallback.hidden = true;
-    vpVideo.poster = item.thumb;
-    vpVideo.src = f.path;
-    vpVideo.load();
-    autoplayVideo();
-    renderVideoLinkHint();
-  }
-
-  async function copyRawLink(text, btn) {
-    let ok = false;
-    try {
-      await navigator.clipboard.writeText(text);
-      ok = true;
-    } catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
-      ta.remove();
-    }
-    const old = btn.textContent;
-    btn.textContent = ok ? "已复制 ✓" : "复制失败";
-    setTimeout(() => { btn.textContent = old; }, 1800);
-  }
-
-  function renderVideoLinkHint() {
-    const item = state.videoItem;
-    const hint = $("vpLinkHint");
-    if (!item) { hint.textContent = ""; return; }
-    const files = item.files || [];
-    const f = files[state.videoClip];
-    const u = (f && (f.directUrl || f.url)) || item.directUrl || item.url;
-    const raw = (f && f.url) || item.sourceUrl || item.url || "";
-    if (u) {
-      hint.innerHTML = `<a class="vp-external" href="${esc(u)}" target="_blank" rel="noopener noreferrer">在抖音观看 ↗</a>` +
-        (raw ? `<button type="button" class="vp-copy-link" id="vpCopyLink" title="${esc(raw)}">复制表格原链接</button>` : "");
-      const btn = $("vpCopyLink");
-      if (btn) btn.addEventListener("click", () => copyRawLink(raw, btn));
-    } else {
-      hint.textContent = "视频源文件位于本地 avi/ 目录，未随静态站点发布；可在视频数据中填写在线链接替代。";
-    }
-  }
-
-  vpVideo.addEventListener("error", () => {
-    if (vpVideo.getAttribute("src")) vpFallback.hidden = false;
-  });
-
-  function openVideoPlayer(item, clipIndex) {
-    if (!item) return;
-    state.videoItem = item;
-    $("vpTitle").textContent = item.title || "未命名视频";
-    $("vpMeta").textContent = `${fmtDate(item.date)} · ${item.albumName || ""} · ${item.source || ""}`;
-    const files = item.files || (item.video ? [{ name: item.video.split("/").pop(), path: item.video, sizeMB: 0 }] : []);
-    const box = $("vpClips");
-    box.innerHTML = "";
-    files.forEach((f, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "clip-btn";
-      btn.innerHTML = `<span class="clip-play" aria-hidden="true">▶</span><span class="clip-name">${esc(f.name)}</span><span class="clip-size">${f.sizeMB ? f.sizeMB + " MB" : ""}</span>`;
-      btn.addEventListener("click", () => loadVideoClip(i));
-      box.appendChild(btn);
-    });
-    videoPlayer.hidden = false;
-    document.body.classList.add("vp-open");
-    loadVideoClip(clipIndex || 0);
-    $("vpClose").focus();
-  }
-
-  function closeVideoPlayer() {
-    videoPlayer.hidden = true;
-    document.body.classList.remove("vp-open");
-    vpVideo.pause();
-    vpVideo.muted = false;
-    vpVideo.removeAttribute("src");
-    vpVideo.load();
-    state.videoItem = null;
-  }
-
-  $("vpClose").addEventListener("click", closeVideoPlayer);
-  videoPlayer.addEventListener("click", (e) => {
-    if (e.target === videoPlayer) closeVideoPlayer();
-  });
 
   // Controls
   document.querySelectorAll("#categorySwitch .category-btn").forEach((btn) => {
@@ -926,7 +764,7 @@
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (!$("albumDetail").hidden) renderJustified($("albumGallery"), state.galleryList, 0, state.galleryKind);
+      if (!$("albumDetail").hidden && state.galleryKind !== "video") renderJustified($("albumGallery"), state.galleryList, 0, state.galleryKind);
       else if (state.view === "all" && !$("allView").hidden) renderJustified($("masonry"), state.galleryList, 0, state.category);
     }, 140);
   }, { passive: true });
@@ -957,7 +795,7 @@
         state.category = "video";
         syncCategoryUI();
         renderArchive();
-        openVideoPlayer(item, 0);
+        playVideoItem(item, 0);
         return;
       }
     }
@@ -1008,5 +846,4 @@
   renderFilters();
   renderArchive();
   syncFromHash();
-  detectLocalVideo();
 })();
