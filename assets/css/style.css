@@ -256,12 +256,6 @@ button { font: inherit; color: inherit; }
   gap: 2px;
   border-left: 1px solid var(--line);
 }
-.rail-title {
-  font-family: var(--mono); font-size: 13px; letter-spacing: .2em; color: var(--muted);
-  padding: 0 0 14px 16px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 10px;
-}
 .rail-item {
   display: flex; align-items: baseline; justify-content: space-between;
   gap: 10px;
@@ -631,7 +625,6 @@ body.lb-open { overflow: hidden; }
     flex-direction: row; flex-wrap: wrap; gap: 8px;
     border-left: 0;
   }
-  .rail-title { display: none; }
   .rail-item {
     border: 1px solid var(--line); border-left: 2px solid transparent;
     margin-left: 0; padding: 7px 12px; gap: 8px;

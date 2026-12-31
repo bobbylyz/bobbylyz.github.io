@@ -113,7 +113,7 @@
   function renderRail() {
     const c = active();
     const rail = $("yearRail");
-    rail.innerHTML = c.kind === "video" ? "" : '<div class="rail-title">YEAR INDEX</div>';
+    rail.innerHTML = "";
     const makeItem = (key, label) => {
       const s = c.yearStats.get(key);
       const btn = document.createElement("button");
