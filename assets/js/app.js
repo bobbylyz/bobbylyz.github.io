@@ -113,7 +113,7 @@
   function renderRail() {
     const c = active();
     const rail = $("yearRail");
-    rail.innerHTML = '<div class="rail-title">YEAR INDEX</div>';
+    rail.innerHTML = c.kind === "video" ? "" : '<div class="rail-title">YEAR INDEX</div>';
     const makeItem = (key, label) => {
       const s = c.yearStats.get(key);
       const btn = document.createElement("button");
@@ -137,7 +137,8 @@
     const allBtn = document.createElement("button");
     allBtn.type = "button";
     allBtn.className = "rail-item" + (state.year === "all" ? " active" : "");
-    allBtn.innerHTML = `<strong>全部</strong><small>${c.albums.length} 卷 · ${c.items.length} ${c.unit}</small>`;
+    const allSub = c.kind === "video" ? `${c.albums.length} 卷` : `${c.albums.length} 卷 · ${c.items.length} 幅`;
+    allBtn.innerHTML = `<strong>全部</strong><small>${allSub}</small>`;
     allBtn.addEventListener("click", () => {
       state.year = "all";
       state.month = "";
