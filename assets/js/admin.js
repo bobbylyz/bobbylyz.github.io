@@ -70,6 +70,12 @@
     }
     return btoa(bin);
   }
+  function fromBase64(str) {
+    const bin = atob(String(str).replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
   async function api(method, path, body) {
     const res = await fetch(API + path, {
       method,
@@ -92,21 +98,34 @@
     }
     return json;
   }
-  // 用 raw 媒体类型取回任意大小的数据文件（contents 默认 +json 对 >1MB 不返回内容）
+  function looksLikePayload(text) {
+    try {
+      const o = JSON.parse(text);
+      return !!(o && Array.isArray(o.photos) && Array.isArray(o.albums));
+    } catch (e) { return false; }
+  }
+  // 取回任意大小的数据文件：优先 raw 媒体类型，异常时回退 contents API + base64 解码
   async function fetchRawText(path) {
-    const res = await fetch(`${API}/repos/${st.repo}/contents/${path}?ref=main`, {
-      headers: {
-        "Authorization": "Bearer " + st.token,
-        "Accept": "application/vnd.github.raw",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-    });
-    if (!res.ok) {
-      let msg = "";
-      try { const j = await res.json(); msg = j.message || ""; } catch (e) { /* ignore */ }
-      throw new Error(`${res.status} ${msg}`);
-    }
-    return await res.text();
+    const url = `${API}/repos/${st.repo}/contents/${path}?ref=main`;
+    const baseHeaders = {
+      "Authorization": "Bearer " + st.token,
+      "X-GitHub-Api-Version": "2022-11-28",
+    };
+    const raw = await fetch(url, { headers: { ...baseHeaders, "Accept": "application/vnd.github.raw" } });
+    const rawText = await raw.text();
+    if (raw.ok && looksLikePayload(rawText)) return rawText;
+
+    // 回退：+json 对 ≤1MB 文件返回 base64 content，避免 raw 响应被代理/重定向改写
+    const res = await fetch(url, { headers: { ...baseHeaders, "Accept": "application/vnd.github+json" } });
+    const body = await res.text();
+    let j = {};
+    try { j = body ? JSON.parse(body) : {}; } catch (e) { /* ignore */ }
+    if (!res.ok) throw new Error(`${res.status} ${j.message || ""}（raw=${raw.status}）`);
+    if (j && j.encoding === "base64" && typeof j.content === "string") return fromBase64(j.content);
+    if (looksLikePayload(body)) return body;
+
+    const hint = (rawText || body || "").replace(/\s+/g, " ").slice(0, 140);
+    throw new Error(`读取 ${path} 失败（raw=${raw.status}, json=${res.status}）：${hint || "空响应"}`);
   }
 
   // ---------- modal ----------
@@ -849,7 +868,8 @@
     try { payload = JSON.parse(text); }
     catch (e) { throw new Error("data/photos.json 解析失败：" + e.message); }
     if (!payload || !Array.isArray(payload.photos) || !Array.isArray(payload.albums)) {
-      throw new Error("data/photos.json 结构不符合预期");
+      const keys = payload && typeof payload === "object" ? Object.keys(payload).slice(0, 8).join(", ") : String(payload).slice(0, 80);
+      throw new Error(`data/photos.json 结构不符合预期（实际顶层字段：${keys || "空"}；仓库：${st.repo}）`);
     }
     st.payload = payload;
     st.byId = new Map(payload.photos.map((p) => [p.id, p]));
