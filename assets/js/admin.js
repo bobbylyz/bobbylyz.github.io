@@ -128,7 +128,9 @@
       const hint = res.status === 401 ? "令牌无效或已过期"
         : res.status === 403 ? "权限不足或触发 GitHub 频率限制，稍后再试"
         : res.status === 404 ? "找不到仓库或资源（检查仓库名与令牌权限）" : "";
-      throw new Error(`${res.status} ${json.message || ""}${hint ? " — " + hint : ""}`);
+      const details = Array.isArray(json.errors) && json.errors.length
+        ? " (" + json.errors.map((e) => e.message || String(e)).join("; ") + ")" : "";
+      throw new Error(`${res.status} ${json.message || ""}${details}${hint ? " — " + hint : ""}`);
     }
     return json;
   }
@@ -1110,7 +1112,8 @@
         { path: k.json, mode: "100644", type: "blob", sha: bJson.sha },
         { path: k.js, mode: "100644", type: "blob", sha: bJs.sha },
       );
-      deletable.forEach((p) => entries.push({ path: p, sha: null }));
+      // GitHub 创建 tree 删除条目时同样要求合法的 mode / type
+      deletable.forEach((p) => entries.push({ path: p, mode: "100644", type: "blob", sha: null }));
 
       const newTree = await api("POST", `/repos/${st.repo}/git/trees`,
         { base_tree: baseTree, tree: entries });
