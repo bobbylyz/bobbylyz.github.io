@@ -107,6 +107,10 @@ a { color: var(--accent); }
 }
 .admin-brand { display: flex; align-items: center; gap: 12px; }
 .admin-brand strong { font-family: var(--serif); font-size: 15px; letter-spacing: .1em; display: block; }
+.kind-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); background: var(--surface); }
+.kind-tab { border: 0; background: transparent; color: var(--muted); padding: 7px 20px; font-size: 12px; letter-spacing: .14em; transition: background .15s, color .15s; }
+.kind-tab:hover { color: var(--ink); }
+.kind-tab.active { background: var(--surface-3); color: var(--accent); }
 .admin-brand small { font-family: var(--mono); font-size: 10px; color: var(--faint); display: block; margin-top: 3px; }
 .admin-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .status { font-size: 11px; color: var(--accent); letter-spacing: .1em; margin-right: 6px; }

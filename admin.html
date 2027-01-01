@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#000000" />
   <title>山河行记 · 后台管理</title>
-  <link rel="stylesheet" href="assets/css/admin.css?v=20270101c" />
+  <link rel="stylesheet" href="assets/css/admin.css?v=20270101d" />
 </head>
 <body class="admin-body">
 
@@ -38,6 +38,10 @@
       <div class="admin-brand">
         <span class="gate-mark small">山</span>
         <div><strong>山河行记 · 后台管理</strong><small id="repoLabel"></small></div>
+      </div>
+      <div class="kind-tabs" id="kindTabs" aria-label="管理类别">
+        <button type="button" class="kind-tab active" data-kind="photo">照片</button>
+        <button type="button" class="kind-tab" data-kind="video">视频</button>
       </div>
       <div class="admin-header-right">
         <span class="status" id="status">已连接</span>
@@ -114,15 +118,23 @@
 
   <div class="modal" id="uploadModal" hidden>
     <div class="modal-card wide">
-      <h3>上传图片</h3>
+      <h3 id="uploadModalTitle">上传图片</h3>
       <label class="up-album">目标目录
         <select id="uploadAlbum" aria-label="上传到目录"></select>
       </label>
+      <div id="videoFields" hidden>
+        <label class="modal-field"><span>视频标题（可选，默认用目录名）</span>
+          <input type="text" id="videoTitle" placeholder="如：资深菜腿骑行滇藏线" spellcheck="false" /></label>
+        <label class="modal-field"><span>拍摄日期（可选，默认用目录日期）</span>
+          <input type="date" id="videoDate" /></label>
+        <label class="modal-field"><span>抖音链接（可选，自动提取视频直达链接）</span>
+          <input type="text" id="videoUrl" placeholder="https://www.douyin.com/video/…" spellcheck="false" /></label>
+      </div>
       <div class="drop-zone" id="dropZone">
         <input type="file" id="uploadFiles" accept="image/*" multiple hidden />
-        <span>点击选择图片，或把图片拖到这里（JPG / PNG / WebP 等）</span>
+        <span id="uploadDropText">点击选择图片，或把图片拖到这里（JPG / PNG / WebP 等）</span>
       </div>
-      <p class="up-hint">浏览器自动生成 640px 缩略图与 1600px 大图，按现有编号写入 <code>assets/thumbs/</code> 与 <code>assets/large/</code>，并补齐画幅、日期、目录归属等字段。先暂存，点「提交到网站」后上传到仓库；单张不超过 25 MB，单次最多 20 张。</p>
+      <p class="up-hint" id="uploadHint">浏览器自动生成 640px 缩略图与 1600px 大图，按现有编号写入 <code>assets/thumbs/</code> 与 <code>assets/large/</code>，并补齐画幅、日期、目录归属等字段。先暂存，点「提交到网站」后上传到仓库；单张不超过 25 MB，单次最多 20 张。</p>
       <div class="up-list" id="uploadList"></div>
       <div class="modal-actions">
         <button type="button" class="btn ghost" id="uploadCancel">取消</button>
@@ -131,6 +143,6 @@
     </div>
   </div>
 
-  <script src="assets/js/admin.js?v=20270101c"></script>
+  <script src="assets/js/admin.js?v=20270101d"></script>
 </body>
 </html>
