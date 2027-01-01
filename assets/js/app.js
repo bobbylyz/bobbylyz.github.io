@@ -166,6 +166,12 @@
     sel.value = state.albumFilter;
   }
 
+  // 后台新建的空目录暂无封面，用占位避免破图
+  const EMPTY_COVER = '<span class="album-cover-empty">暂无影像</span>';
+  function coverHtml(cover, extra) {
+    return cover ? `<img src="${esc(cover)}" ${extra || ""} />` : EMPTY_COVER;
+  }
+
   function filteredAlbums() {
     const c = active();
     const q = state.query.trim().toLowerCase();
@@ -311,7 +317,7 @@
         row.innerHTML = `
           <span class="row-no">${String(a.index).padStart(3, "0")}</span>
           <span class="row-date">${esc(fmtDate(a.date))}</span>
-          <span class="row-thumb"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async" />${c.kind === "video" ? '<span class="row-play" aria-hidden="true">▶</span>' : ""}</span>
+          <span class="row-thumb">${coverHtml(a.cover, 'alt="" loading="lazy" decoding="async"')}${c.kind === "video" ? '<span class="row-play" aria-hidden="true">▶</span>' : ""}</span>
           <span class="row-main"><span class="row-name">${esc(a.name)}</span><span class="row-dir">${esc(a.dir)}</span></span>
           ${c.kind === "photo" ? `<span class="row-count">${a.count} 幅</span>` : ""}
           ${linkHtml}`;
@@ -345,7 +351,7 @@
           : "";
         card.innerHTML = `
         <span class="album-cover">
-          <img src="${esc(a.cover)}" alt="${esc(a.name)}" loading="${i < 12 ? "eager" : "lazy"}" decoding="async" />
+          ${coverHtml(a.cover, `alt="${esc(a.name)}" loading="${i < 12 ? "eager" : "lazy"}" decoding="async"`)}
           ${c.kind === "video" ? '<span class="album-play" aria-hidden="true">▶</span>' : ""}
           ${c.kind === "photo" ? `<span class="album-count">${a.count} 幅</span>` : ""}
           ${linkHtml}
@@ -481,7 +487,7 @@
       : `<span>拍摄日期 <strong>${esc(range)}</strong></span>
          <span>影像数量 <strong>${a.count} 幅</strong></span>`;
     $("albumHead").innerHTML = `
-      <div class="album-hero-img"><img src="${esc(a.coverLarge)}" alt="${esc(a.name)}" />
+      <div class="album-hero-img">${coverHtml(a.coverLarge, `alt="${esc(a.name)}"`)}
         ${c.kind === "video" ? `<button type="button" class="album-hero-play" id="albumHeroPlay" aria-label="播放视频">▶</button>` : ""}
       </div>
       <div class="album-copy">

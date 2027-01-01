@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="theme-color" content="#000000" />
   <title>山河行记 · 后台管理</title>
-  <link rel="stylesheet" href="assets/css/admin.css?v=20261230h" />
+  <link rel="stylesheet" href="assets/css/admin.css?v=20270101a" />
 </head>
 <body class="admin-body">
 
@@ -51,7 +51,7 @@
       <aside class="admin-side">
         <div class="side-head">
           <strong>目录</strong>
-          <span id="albumTotal"></span>
+          <span class="side-head-right"><span id="albumTotal"></span><button type="button" class="side-add" id="newAlbumBtn" title="新建目录">＋ 新建</button></span>
         </div>
         <input type="search" id="albumSearch" class="side-search" placeholder="搜索目录…" aria-label="搜索目录" />
         <div class="album-list" id="albumList"></div>
@@ -77,6 +77,7 @@
             <button type="button" class="btn" id="moveBtn" disabled>移动选中</button>
             <button type="button" class="btn danger" id="deleteBtn" disabled>删除选中</button>
             <span class="spacer"></span>
+            <button type="button" class="btn primary" id="uploadBtn">上传图片</button>
             <button type="button" class="btn ghost" id="selectAllBtn">全选当前</button>
             <button type="button" class="btn ghost" id="clearSelBtn">清空选择</button>
           </div>
@@ -103,6 +104,7 @@
     <div class="modal-card">
       <h3 id="confirmTitle">确认操作</h3>
       <div id="confirmBody"></div>
+      <p class="modal-error" id="modalError" hidden></p>
       <div class="modal-actions">
         <button type="button" class="btn ghost" id="confirmCancel">取消</button>
         <button type="button" class="btn danger" id="confirmOk">确认</button>
@@ -110,6 +112,25 @@
     </div>
   </div>
 
-  <script src="assets/js/admin.js?v=20261230h"></script>
+  <div class="modal" id="uploadModal" hidden>
+    <div class="modal-card wide">
+      <h3>上传图片</h3>
+      <label class="up-album">目标目录
+        <select id="uploadAlbum" aria-label="上传到目录"></select>
+      </label>
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="uploadFiles" accept="image/*" multiple hidden />
+        <span>点击选择图片，或把图片拖到这里（JPG / PNG / WebP 等）</span>
+      </div>
+      <p class="up-hint">浏览器自动生成 640px 缩略图与 1600px 大图，按现有编号写入 <code>assets/thumbs/</code> 与 <code>assets/large/</code>，并补齐画幅、日期、目录归属等字段。先暂存，点「提交到网站」后上传到仓库；单张不超过 25 MB，单次最多 20 张。</p>
+      <div class="up-list" id="uploadList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="uploadCancel">取消</button>
+        <button type="button" class="btn primary" id="uploadOk">暂存上传</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/admin.js?v=20270101a"></script>
 </body>
 </html>
