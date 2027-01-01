@@ -1,7 +1,7 @@
 /* 山河行记 · 后台管理
  * 独立、不公开链接的管理页。管理员用 GitHub Personal Access Token 登录，
  * 令牌只存在浏览器会话中，绝不写入仓库。
- * 支持：新建目录、上传图片（浏览器端生成缩略图/大图）、移动、删除；
+ * 支持：新建目录、目录改名、删除目录、上传图片（浏览器端生成缩略图/大图）、移动、删除；
  * 所有操作先暂存，再一次性提交到 main（Git Data API）。
  */
 (function () {
@@ -258,7 +258,7 @@
     refreshStats();
   }
   function opCounts() {
-    const c = { createAlbum: 0, add: 0, move: 0, delete: 0 };
+    const c = { createAlbum: 0, add: 0, move: 0, delete: 0, renameAlbum: 0, deleteAlbum: 0 };
     st.ops.forEach((o) => { if (c[o.type] !== undefined) c[o.type]++; });
     return c;
   }
@@ -338,6 +338,139 @@
       });
     if (!info || info === true) return;
     createAlbum(info.name, info.date);
+    renderAll();
+  }
+
+  // ---------- 目录改名 / 删除目录 ----------
+  function renameAlbum(id, name, dateStr) {
+    const a = st.albumById.get(id);
+    if (!a) return false;
+    const oldName = a.name, oldDir = a.dir;
+    const compact = dateStr ? dateStr.replace(/-/g, "") : "";
+    const dir = compact ? `${compact} ${name}` : name;
+    a.name = name;
+    a.dir = dir;
+    a.date = dateStr || "";
+    a.endDate = dateStr || "";
+    a.year = dateStr ? dateStr.slice(0, 4) : "";
+    a.month = dateStr ? dateStr.slice(0, 7) : "";
+
+    // 同步目录内影像的归属名称、原始路径与标题（图片资源文件不变）
+    a.photoIds.forEach((pid) => {
+      const p = st.byId.get(pid);
+      if (!p) return;
+      p.albumName = name;
+      p.source = `${dir}/${p.filename}`;
+      p.title = makeTitle(p.filename, p.date, p.ratio, name);
+    });
+    st.ops.forEach((o) => {
+      if (o.to === oldName) o.to = name;
+      if (o.type === "move" && o.from === oldName) o.from = name;
+    });
+
+    // 按日期重新排序
+    st.payload.albums = st.payload.albums.filter((x) => x.id !== id);
+    insertAlbumSorted(a);
+
+    // 未提交的目录只更新创建记录，避免重复计数
+    const createOp = st.ops.find((o) => o.type === "createAlbum" && o.id === id);
+    if (createOp) {
+      createOp.name = name;
+      createOp.dir = dir;
+    } else {
+      const renOp = st.ops.find((o) => o.type === "renameAlbum" && o.id === id);
+      if (renOp) { renOp.name = name; renOp.dir = dir; }
+      else st.ops.push({ type: "renameAlbum", id, oldName, oldDir, name, dir });
+    }
+    refreshStats();
+    log(`暂存目录改名：${esc(oldName)} → ${esc(name)}${oldDir !== dir ? "（" + esc(dir) + "）" : ""} · 同步 ${a.count} 幅影像`);
+    return true;
+  }
+  async function renameAlbumDialog(id) {
+    const a = st.albumById.get(id);
+    if (!a) return;
+    const info = await ask("目录改名",
+      `<label class="modal-field"><span>目录名称</span>
+         <input type="text" id="modalName" value="${esc(a.name)}" spellcheck="false" /></label>
+       <label class="modal-field"><span>拍摄日期（可选，决定目录前缀与年份）</span>
+         <input type="date" id="modalDate" value="${esc(a.date || "")}" /></label>
+       <p class="modal-note">同步更新该目录内 ${a.count} 幅影像的归属名称、原始路径与标题，图片资源文件不变。填写日期后按 <code>YYYYMMDD 名称</code> 生成目录并重新按日期排序。</p>`,
+      "保存改名", false, () => {
+        const name = $("modalName").value.trim().replace(/\s+/g, " ");
+        const date = $("modalDate").value;
+        const err = $("modalError");
+        const fail = (m) => { err.textContent = m; err.hidden = false; return false; };
+        if (!name) return fail("请填写目录名称");
+        if (/[\\/:*?"<>|]/.test(name)) return fail('目录名称不能包含 \\ / : * ? " < > |');
+        const dir = date ? date.replace(/-/g, "") + " " + name : name;
+        if (st.payload.albums.some((x) => x.id !== id && (x.name === name || x.dir === dir))) return fail("同名目录已存在");
+        if (name === a.name && date === (a.date || "")) return fail("名称与日期均未改变");
+        return { name, date };
+      });
+    if (!info || info === true) return;
+    renameAlbum(id, info.name, info.date);
+    renderAll();
+  }
+
+  function deleteAlbum(id) {
+    const a = st.albumById.get(id);
+    if (!a) return false;
+    if (st.keepEmptyAlbums.has(id) && !a.count) return removeNewAlbum(id);
+
+    const name = a.name, dir = a.dir;
+    const ids = a.photoIds.slice();
+    let committed = 0, staged = 0;
+    ids.forEach((pid) => {
+      const p = st.byId.get(pid);
+      if (!p) return;
+      st.payload.photos = st.payload.photos.filter((x) => x.id !== pid);
+      st.byId.delete(pid);
+      st.selected.delete(pid);
+      const addOp = st.ops.find((o) => o.type === "add" && o.id === pid);
+      if (addOp) {
+        // 尚未提交的暂存上传：直接撤销，不产生删除请求
+        [p.thumb, p.large].forEach((path) => {
+          st.newAssets.delete(path);
+          const url = st.assetPreview.get(path);
+          if (url) URL.revokeObjectURL(url);
+          st.assetPreview.delete(path);
+          st.deletedAssets.delete(path);
+        });
+        staged++;
+      } else {
+        st.deletedAssets.add(p.thumb);
+        st.deletedAssets.add(p.large);
+        committed++;
+      }
+      st.ops = st.ops.filter((o) => !(o.id === pid && (o.type === "add" || o.type === "move" || o.type === "delete")));
+    });
+
+    // 清理该目录及其已删除影像的暂存记录，合并为一条删除目录变更
+    st.ops = st.ops.filter((o) => !(
+      (o.type === "delete" && o.album === id) ||
+      (o.type === "createAlbum" || o.type === "renameAlbum" || o.type === "deleteAlbum") && o.id === id
+    ));
+    st.ops.push({ type: "deleteAlbum", id, name, dir, photoCount: ids.length });
+
+    st.payload.albums = st.payload.albums.filter((x) => x.id !== id);
+    st.albumById.delete(id);
+    st.keepEmptyAlbums.delete(id);
+    if (st.albumFilter === id) st.albumFilter = "all";
+    refreshStats();
+    log(`暂存删除目录：${esc(name)}（${ids.length} 幅影像：${committed} 幅待删资源，${staged} 幅暂存上传已撤销）`);
+    return true;
+  }
+  async function deleteAlbumDialog(id) {
+    const a = st.albumById.get(id);
+    if (!a) return;
+    if (st.keepEmptyAlbums.has(id) && !a.count) { removeNewAlbum(id); return; }
+    const ok = await ask("删除目录",
+      `<p style="margin:0 0 12px">确定删除目录 <strong>${esc(a.name)}</strong>（<code>${esc(a.dir)}</code>）吗？</p>
+       <p style="margin:0 0 12px;color:var(--danger)">该目录下 ${a.count} 幅影像将一并删除，提交时移除对应的缩略图与大图文件。</p>
+       <p class="modal-note">尚未提交的暂存上传会被直接撤销；提交后可用「回滚上次提交」恢复。此操作不影响本地 <code>pic/</code> 原始照片。</p>`,
+      "确认删除目录", true);
+    if (!ok) return;
+    deleteAlbum(id);
     renderAll();
   }
 
@@ -564,7 +697,7 @@
     } else {
       st.deletedAssets.add(p.thumb);
       st.deletedAssets.add(p.large);
-      st.ops.push({ type: "delete", id, filename: p.filename, from: p.albumName });
+      st.ops.push({ type: "delete", id, filename: p.filename, from: p.albumName, album: p.album });
       log(`暂存删除：${p.filename}（连同 ${p.thumb}、${p.large}）`);
     }
     cleanupAlbums();
@@ -596,14 +729,21 @@
       b.innerHTML = `<span class="a-name">${esc(a.name)}</span><span class="a-count">${a.count}</span>`;
       b.title = esc(a.dir);
       b.addEventListener("click", () => { st.albumFilter = a.id; renderAlbums(); renderGrid(); });
-      if (st.keepEmptyAlbums.has(a.id) && !a.count) {
-        const x = document.createElement("span");
-        x.className = "a-del";
-        x.textContent = "×";
-        x.title = "撤销新建此空目录";
-        x.addEventListener("click", (e) => { e.stopPropagation(); removeNewAlbum(a.id); });
-        b.appendChild(x);
-      }
+      const ops = document.createElement("span");
+      ops.className = "a-ops";
+      const edit = document.createElement("span");
+      edit.className = "a-edit";
+      edit.textContent = "✎";
+      edit.title = "目录改名";
+      edit.addEventListener("click", (e) => { e.stopPropagation(); renameAlbumDialog(a.id); });
+      const del = document.createElement("span");
+      del.className = "a-del";
+      del.textContent = "×";
+      del.title = st.keepEmptyAlbums.has(a.id) && !a.count ? "撤销新建此空目录" : "删除目录";
+      del.addEventListener("click", (e) => { e.stopPropagation(); deleteAlbumDialog(a.id); });
+      ops.appendChild(edit);
+      ops.appendChild(del);
+      b.appendChild(ops);
       el.appendChild(b);
     });
     $("albumTotal").textContent = `${st.payload.albums.length} 个目录`;
@@ -691,7 +831,7 @@
     const c = opCounts();
     $("pendingBar").hidden = n === 0;
     $("pendingText").textContent = n
-      ? `已暂存 ${n} 项变更（新建 ${c.createAlbum} · 上传 ${c.add} · 移动 ${c.move} · 删除 ${c.delete}），尚未提交到网站；提交后 GitHub Pages 约 1 分钟内生效`
+      ? `已暂存 ${n} 项变更（新建 ${c.createAlbum} · 上传 ${c.add} · 移动 ${c.move} · 删除 ${c.delete} · 改名 ${c.renameAlbum} · 删目录 ${c.deleteAlbum}），尚未提交到网站；提交后 GitHub Pages 约 1 分钟内生效`
       : "";
     setStatus(n ? `有 ${n} 项待提交` : "已连接 · 数据已同步", n ? "busy" : "");
   }
@@ -804,7 +944,7 @@
       const newTree = await api("POST", `/repos/${st.repo}/git/trees`,
         { base_tree: baseTree, tree: entries });
       const cm = await api("POST", `/repos/${st.repo}/git/commits`, {
-        message: `Admin: add ${c.add}, new ${c.createAlbum} dirs, move ${c.move}, delete ${c.delete}, ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+        message: `Admin: add ${c.add}, new ${c.createAlbum} dirs, move ${c.move}, delete ${c.delete}, rename ${c.renameAlbum}, delDirs ${c.deleteAlbum}, ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
         tree: newTree.sha,
         parents: [parent],
       });
