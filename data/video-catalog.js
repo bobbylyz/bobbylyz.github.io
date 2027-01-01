@@ -3,17 +3,17 @@ window.PORTFOLIO_VIDEO_CATALOG = {
   "type": "video",
   "linkSource": "视频目录.xlsx (A列名称 / B列链接)",
   "linkCount": 53,
-  "count": 55,
-  "thumbFileCount": 56,
+  "count": 53,
+  "thumbFileCount": 53,
   "albumCount": 53,
   "dateRange": "2021 — 2026",
   "years": [
-    "2026",
-    "2025",
-    "2024",
-    "2023",
+    "2021",
     "2022",
-    "2021"
+    "2023",
+    "2024",
+    "2025",
+    "2026"
   ],
   "albums": [
     {
@@ -28,7 +28,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2026-09-25",
       "year": "2026",
       "month": "2026-09",
-      "count": 2,
+      "count": 1,
       "thumbCount": 1,
       "cover": "assets/video-thumbs/v054.jpg",
       "coverLarge": "assets/video-thumbs/v054.jpg",
@@ -44,7 +44,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20260917-0925_滇藏线_1280x720_RF23.mp4",
           "path": "../avi/20260917-0925 资深菜腿骑行滇藏线/20260917-0925_滇藏线_1280x720_RF23.mp4",
-          "sizeMB": 289.0,
+          "sizeMB": 289,
           "url": "https://www.douyin.com/user/self?modal_id=7702455917358484771&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7702455917358484771",
           "awemeId": "7702455917358484771",
@@ -87,8 +87,8 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2026-05-23",
       "year": "2026",
       "month": "2026-05",
-      "count": 8,
-      "thumbCount": 2,
+      "count": 1,
+      "thumbCount": 1,
       "cover": "assets/video-thumbs/v053.jpg",
       "coverLarge": "assets/video-thumbs/v053.jpg",
       "coverW": 640,
@@ -201,8 +201,8 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2026-03-13",
       "year": "2026",
       "month": "2026-03",
-      "count": 20,
-      "thumbCount": 3,
+      "count": 1,
+      "thumbCount": 1,
       "cover": "assets/video-thumbs/v050.jpg",
       "coverLarge": "assets/video-thumbs/v050.jpg",
       "coverW": 640,
@@ -213,9 +213,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         "20260305-0313 海南村村通/D1- D9行程视频/大图_全部轨迹.jpg"
       ],
       "itemIds": [
-        51,
-        52,
-        53
+        51
       ],
       "files": [
         {
@@ -329,7 +327,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "海南D6.mp4",
           "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D6/海南D6.mp4",
-          "sizeMB": 6.0,
+          "sizeMB": 6,
           "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433167523368226",
           "awemeId": "7725433167523368226",
@@ -338,7 +336,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "海南D6.mp4",
           "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D6.mp4",
-          "sizeMB": 6.0,
+          "sizeMB": 6,
           "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433167523368226",
           "awemeId": "7725433167523368226",
@@ -426,8 +424,8 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2026-01-11",
       "year": "2026",
       "month": "2026-01",
-      "count": 3,
-      "thumbCount": 2,
+      "count": 1,
+      "thumbCount": 1,
       "cover": "assets/video-thumbs/v049.jpg",
       "coverLarge": "assets/video-thumbs/v049.jpg",
       "coverW": 640,
@@ -443,7 +441,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20260111_花都团结村看飞机_1280x720_4M.mp4",
           "path": "../avi/20260111_花都团结村看飞机/20260111_花都团结村看飞机_1280x720_4M.mp4",
-          "sizeMB": 99.0,
+          "sizeMB": 99,
           "url": "https://www.douyin.com/user/self?modal_id=7725433853073984811&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433853073984811",
           "awemeId": "7725433853073984811",
@@ -495,7 +493,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2025-11-06",
       "year": "2025",
       "month": "2025-11",
-      "count": 2,
+      "count": 1,
       "thumbCount": 1,
       "cover": "assets/video-thumbs/v048.jpg",
       "coverLarge": "assets/video-thumbs/v048.jpg",
@@ -720,7 +718,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20250511 南香山.mp4",
           "path": "../avi/20250511 南香山/20250511 南香山.mp4",
-          "sizeMB": 24.0,
+          "sizeMB": 24,
           "url": "https://www.douyin.com/user/self?modal_id=7504151707639778596&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7504151707639778596",
           "awemeId": "7504151707639778596",
@@ -904,7 +902,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2025-01-12",
       "year": "2025",
       "month": "2025-01",
-      "count": 2,
+      "count": 1,
       "thumbCount": 1,
       "cover": "assets/video-thumbs/v040.jpg",
       "coverLarge": "assets/video-thumbs/v040.jpg",
@@ -1079,7 +1077,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20241211_清远三山穿越_1280x720_x264.mp4",
           "path": "../avi/20241211 清远三山穿越/20241211_清远三山穿越_1280x720_x264.mp4",
-          "sizeMB": 300.0,
+          "sizeMB": 300,
           "url": "https://www.douyin.com/user/self?modal_id=7448276391612796175&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7448276391612796175",
           "awemeId": "7448276391612796175",
@@ -1229,7 +1227,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20241116_佛岗风车山_x264_1440x1080.mp4",
           "path": "../avi/20241116 骑行佛岗风车山/20241116_佛岗风车山_x264_1440x1080.mp4",
-          "sizeMB": 281.0,
+          "sizeMB": 281,
           "url": "https://www.douyin.com/user/self?modal_id=7440447311332805907&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7440447311332805907",
           "awemeId": "7440447311332805907",
@@ -1779,7 +1777,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20231118_越秀群骑行珠海_二压.mp4",
           "path": "../avi/20231118 越秀群骑行珠海/20231118_越秀群骑行珠海_二压.mp4",
-          "sizeMB": 328.0,
+          "sizeMB": 328,
           "url": "https://www.douyin.com/user/self?modal_id=7334673113726176523&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7334673113726176523",
           "awemeId": "7334673113726176523",
@@ -2029,7 +2027,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20230826-0827 骑游江西九连山.mp4",
           "path": "../avi/20230826-0827 骑游江西九连山/20230826-0827 骑游江西九连山.mp4",
-          "sizeMB": 141.0,
+          "sizeMB": 141,
           "url": "https://www.douyin.com/user/self?modal_id=7274161759047388479&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7274161759047388479",
           "awemeId": "7274161759047388479",
@@ -2063,7 +2061,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2023-08-12",
       "year": "2023",
       "month": "2023-08",
-      "count": 2,
+      "count": 1,
       "thumbCount": 1,
       "cover": "assets/video-thumbs/v017.jpg",
       "coverLarge": "assets/video-thumbs/v017.jpg",
@@ -2122,7 +2120,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
       "endDate": "2023-08-06",
       "year": "2023",
       "month": "2023-08",
-      "count": 3,
+      "count": 1,
       "thumbCount": 1,
       "cover": "assets/video-thumbs/v016.jpg",
       "coverLarge": "assets/video-thumbs/v016.jpg",
@@ -2756,7 +2754,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20220708 昌岗航拍.mp4",
           "path": "../avi/20220708 昌岗航拍/20220708 昌岗航拍.mp4",
-          "sizeMB": 24.0,
+          "sizeMB": 24,
           "url": "https://www.douyin.com/user/self?modal_id=7725443406339575090&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725443406339575090",
           "awemeId": "7725443406339575090",
@@ -3016,7 +3014,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20260917-0925_滇藏线_1280x720_RF23.mp4",
           "path": "../avi/20260917-0925 资深菜腿骑行滇藏线/20260917-0925_滇藏线_1280x720_RF23.mp4",
-          "sizeMB": 289.0,
+          "sizeMB": 289,
           "url": "https://www.douyin.com/user/self?modal_id=7702455917358484771&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7702455917358484771",
           "awemeId": "7702455917358484771",
@@ -3285,7 +3283,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "海南D6.mp4",
           "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D6/海南D6.mp4",
-          "sizeMB": 6.0,
+          "sizeMB": 6,
           "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433167523368226",
           "awemeId": "7725433167523368226",
@@ -3294,437 +3292,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "海南D6.mp4",
           "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D6.mp4",
-          "sizeMB": 6.0,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D7.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D7/海南D7.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D7.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D7.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D8.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D8/海南D8.mp4",
-          "sizeMB": 4.9,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D8.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D8.mp4",
-          "sizeMB": 4.9,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D9.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D9/海南D9.mp4",
-          "sizeMB": 8.1,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D9.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D9.mp4",
-          "sizeMB": 8.1,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        }
-      ]
-    },
-    {
-      "id": 52,
-      "title": "海南村村通",
-      "date": "2026-03-05",
-      "year": "2026",
-      "month": "2026-03",
-      "thumb": "assets/video-thumbs/v051.jpg",
-      "thumbW": 640,
-      "thumbH": 534,
-      "ratio": 1.198,
-      "frame": "standard",
-      "album": "v051",
-      "albumName": "海南村村通",
-      "source": "20260305-0313 海南村村通/D1- D9行程视频/大图.jpg",
-      "thumbSources": [
-        "20260305-0313 海南村村通/D1- D9行程视频/大图.jpg"
-      ],
-      "video": "../avi/20260305-0313 海南村村通/海南村村通_1280x720_RF23.mp4",
-      "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-      "sourceUrl": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-      "directUrl": "https://www.douyin.com/video/7725433167523368226",
-      "awemeId": "7725433167523368226",
-      "urls": [
-        {
-          "row": 3,
-          "name": "20260305-0313 海南村村通",
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226"
-        }
-      ],
-      "clipCount": 20,
-      "files": [
-        {
-          "name": "海南村村通_1280x720_RF23.mp4",
-          "path": "../avi/20260305-0313 海南村村通/海南村村通_1280x720_RF23.mp4",
-          "sizeMB": 185.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南村村通_1920x1080.mp4",
-          "path": "../avi/20260305-0313 海南村村通/海南村村通_1920x1080.mp4",
-          "sizeMB": 598.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D1.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D1/海南D1.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D1.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D1.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D2(1).mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D2(1)/海南D2(1).mp4",
-          "sizeMB": 7.2,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D2.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D2.mp4",
-          "sizeMB": 7.2,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D3.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D3/海南D3.mp4",
-          "sizeMB": 3.3,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D3.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D3.mp4",
-          "sizeMB": 3.3,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D4.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D4/海南D4.mp4",
-          "sizeMB": 7.8,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D4.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D4.mp4",
-          "sizeMB": 7.8,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D5.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D5/海南D5.mp4",
-          "sizeMB": 7.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D5.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D5.mp4",
-          "sizeMB": 7.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D6.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D6/海南D6.mp4",
-          "sizeMB": 6.0,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D6.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D6.mp4",
-          "sizeMB": 6.0,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D7.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D7/海南D7.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D7.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D7.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D8.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D8/海南D8.mp4",
-          "sizeMB": 4.9,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D8.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D8.mp4",
-          "sizeMB": 4.9,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D9.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D9/海南D9.mp4",
-          "sizeMB": 8.1,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D9.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D9.mp4",
-          "sizeMB": 8.1,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        }
-      ]
-    },
-    {
-      "id": 53,
-      "title": "海南村村通",
-      "date": "2026-03-05",
-      "year": "2026",
-      "month": "2026-03",
-      "thumb": "assets/video-thumbs/v052.jpg",
-      "thumbW": 640,
-      "thumbH": 537,
-      "ratio": 1.193,
-      "frame": "standard",
-      "album": "v051",
-      "albumName": "海南村村通",
-      "source": "20260305-0313 海南村村通/D1- D9行程视频/大图_全部轨迹.jpg",
-      "thumbSources": [
-        "20260305-0313 海南村村通/D1- D9行程视频/大图_全部轨迹.jpg"
-      ],
-      "video": "../avi/20260305-0313 海南村村通/海南村村通_1280x720_RF23.mp4",
-      "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-      "sourceUrl": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-      "directUrl": "https://www.douyin.com/video/7725433167523368226",
-      "awemeId": "7725433167523368226",
-      "urls": [
-        {
-          "row": 3,
-          "name": "20260305-0313 海南村村通",
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226"
-        }
-      ],
-      "clipCount": 20,
-      "files": [
-        {
-          "name": "海南村村通_1280x720_RF23.mp4",
-          "path": "../avi/20260305-0313 海南村村通/海南村村通_1280x720_RF23.mp4",
-          "sizeMB": 185.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南村村通_1920x1080.mp4",
-          "path": "../avi/20260305-0313 海南村村通/海南村村通_1920x1080.mp4",
-          "sizeMB": 598.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D1.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D1/海南D1.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D1.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D1.mp4",
-          "sizeMB": 5.6,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D2(1).mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D2(1)/海南D2(1).mp4",
-          "sizeMB": 7.2,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D2.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D2.mp4",
-          "sizeMB": 7.2,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D3.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D3/海南D3.mp4",
-          "sizeMB": 3.3,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D3.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D3.mp4",
-          "sizeMB": 3.3,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D4.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D4/海南D4.mp4",
-          "sizeMB": 7.8,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D4.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D4.mp4",
-          "sizeMB": 7.8,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D5.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D5/海南D5.mp4",
-          "sizeMB": 7.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D5.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D5.mp4",
-          "sizeMB": 7.5,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D6.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/海南D6/海南D6.mp4",
-          "sizeMB": 6.0,
-          "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
-          "directUrl": "https://www.douyin.com/video/7725433167523368226",
-          "awemeId": "7725433167523368226",
-          "linkName": "20260305-0313 海南村村通"
-        },
-        {
-          "name": "海南D6.mp4",
-          "path": "../avi/20260305-0313 海南村村通/D1- D9行程视频/环岛轨迹/海南D6.mp4",
-          "sizeMB": 6.0,
+          "sizeMB": 6,
           "url": "https://www.douyin.com/user/self?modal_id=7725433167523368226&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433167523368226",
           "awemeId": "7725433167523368226",
@@ -3823,7 +3391,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20260111_花都团结村看飞机_1280x720_4M.mp4",
           "path": "../avi/20260111_花都团结村看飞机/20260111_花都团结村看飞机_1280x720_4M.mp4",
-          "sizeMB": 99.0,
+          "sizeMB": 99,
           "url": "https://www.douyin.com/user/self?modal_id=7725433853073984811&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725433853073984811",
           "awemeId": "7725433853073984811",
@@ -4070,7 +3638,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20250511 南香山.mp4",
           "path": "../avi/20250511 南香山/20250511 南香山.mp4",
-          "sizeMB": 24.0,
+          "sizeMB": 24,
           "url": "https://www.douyin.com/user/self?modal_id=7504151707639778596&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7504151707639778596",
           "awemeId": "7504151707639778596",
@@ -4387,7 +3955,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20241211_清远三山穿越_1280x720_x264.mp4",
           "path": "../avi/20241211 清远三山穿越/20241211_清远三山穿越_1280x720_x264.mp4",
-          "sizeMB": 300.0,
+          "sizeMB": 300,
           "url": "https://www.douyin.com/user/self?modal_id=7448276391612796175&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7448276391612796175",
           "awemeId": "7448276391612796175",
@@ -4519,7 +4087,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20241116_佛岗风车山_x264_1440x1080.mp4",
           "path": "../avi/20241116 骑行佛岗风车山/20241116_佛岗风车山_x264_1440x1080.mp4",
-          "sizeMB": 281.0,
+          "sizeMB": 281,
           "url": "https://www.douyin.com/user/self?modal_id=7440447311332805907&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7440447311332805907",
           "awemeId": "7440447311332805907",
@@ -5003,7 +4571,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20231118_越秀群骑行珠海_二压.mp4",
           "path": "../avi/20231118 越秀群骑行珠海/20231118_越秀群骑行珠海_二压.mp4",
-          "sizeMB": 328.0,
+          "sizeMB": 328,
           "url": "https://www.douyin.com/user/self?modal_id=7334673113726176523&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7334673113726176523",
           "awemeId": "7334673113726176523",
@@ -5223,7 +4791,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20230826-0827 骑游江西九连山.mp4",
           "path": "../avi/20230826-0827 骑游江西九连山/20230826-0827 骑游江西九连山.mp4",
-          "sizeMB": 141.0,
+          "sizeMB": 141,
           "url": "https://www.douyin.com/user/self?modal_id=7274161759047388479&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7274161759047388479",
           "awemeId": "7274161759047388479",
@@ -5866,7 +5434,7 @@ window.PORTFOLIO_VIDEO_CATALOG = {
         {
           "name": "20220708 昌岗航拍.mp4",
           "path": "../avi/20220708 昌岗航拍/20220708 昌岗航拍.mp4",
-          "sizeMB": 24.0,
+          "sizeMB": 24,
           "url": "https://www.douyin.com/user/self?modal_id=7725443406339575090&showSubTab=video",
           "directUrl": "https://www.douyin.com/video/7725443406339575090",
           "awemeId": "7725443406339575090",
