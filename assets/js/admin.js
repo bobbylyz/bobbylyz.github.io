@@ -1071,6 +1071,24 @@
   }
 
   // ---------- GitHub write ----------
+  // 每次提交都轮换 index.html 中的 ?v= 版本号，主动失效 GitHub Pages CDN 与浏览器对
+  // data/photos.js 的 600s 缓存；否则后台删图后访客仍会加载含已删图片的旧数据，出现裂图。
+  async function bumpIndexHtml(tree) {
+    const entry = tree.tree.find((e) => e.path === "index.html" && e.type === "blob");
+    if (!entry) throw new Error("仓库中缺少 index.html，无法更新缓存版本号");
+    const blob = await api("GET", `/repos/${st.repo}/git/blobs/${entry.sha}`);
+    const html = fromBase64(blob.content);
+    const version = "v=" + Date.now();
+    const bumped = html.replace(/([?&])v=[^"'&<>\s]+/g, (_m, sep) => sep + version);
+    if (bumped === html) throw new Error("index.html 未找到 ?v= 版本号，无法刷新缓存");
+    const text = html.includes("\r\n")
+      ? bumped.replace(/\r?\n/g, "\r\n")
+      : bumped.replace(/\r\n/g, "\n");
+    const created = await api("POST", `/repos/${st.repo}/git/blobs`,
+      { content: toBase64(text), encoding: "base64" });
+    return { path: "index.html", mode: "100644", type: "blob", sha: created.sha, version };
+  }
+
   async function commitChanges() {
     if (st.busy || !st.ops.length) return;
     st.busy = true;
@@ -1091,6 +1109,9 @@
 
       // 顺序创建图片资源 blob，避免触发 GitHub secondary rate limit
       const entries = [];
+      // 同步更新资源版本号，确保本次删除/上传立刻对所有访客生效，不再被 CDN 旧数据覆盖
+      const indexEntry = await bumpIndexHtml(tree);
+      entries.push(indexEntry);
       for (let i = 0; i < newPaths.length; i++) {
         const path = newPaths[i];
         setStatus(`正在上传资源 ${i + 1}/${newPaths.length}`, "busy");
@@ -1124,7 +1145,7 @@
       });
       await api("PATCH", `/repos/${st.repo}/git/refs/heads/main`, { sha: cm.sha, force: false });
       localStorage.setItem(K_ROLLBACK, JSON.stringify({ repo: st.repo, sha: parent, commit: cm.sha, at: Date.now() }));
-      log(`提交成功 ${cm.sha.slice(0, 10)}：更新 2 个数据文件，上传 ${newPaths.length} / 删除 ${deletable.length} 个资源文件`, "ok");
+      log(`提交成功 ${cm.sha.slice(0, 10)}：更新 2 个数据文件与 index.html（${indexEntry.version}），上传 ${newPaths.length} / 删除 ${deletable.length} 个资源文件`, "ok");
       clearStagedAssets();
       await loadRemote();
       renderAll();
@@ -1150,12 +1171,23 @@
     st.busy = true;
     setStatus("正在回滚…", "busy");
     try {
-      await api("PATCH", `/repos/${st.repo}/git/refs/heads/main`, { sha: info.sha, force: true });
+      // 回滚同样要轮换资源版本号，否则 CDN 仍可能缓存回滚前的数据
+      const targetCommit = await api("GET", `/repos/${st.repo}/git/commits/${info.sha}`);
+      const targetTree = await api("GET", `/repos/${st.repo}/git/trees/${targetCommit.tree.sha}?recursive=1`);
+      const indexEntry = await bumpIndexHtml(targetTree);
+      const rbTree = await api("POST", `/repos/${st.repo}/git/trees`,
+        { base_tree: targetCommit.tree.sha, tree: [indexEntry] });
+      const rbCommit = await api("POST", `/repos/${st.repo}/git/commits`, {
+        message: `Admin: rollback to ${info.sha.slice(0, 10)}, bump ${indexEntry.version}`,
+        tree: rbTree.sha,
+        parents: [info.sha],
+      });
+      await api("PATCH", `/repos/${st.repo}/git/refs/heads/main`, { sha: rbCommit.sha, force: true });
       localStorage.removeItem(K_ROLLBACK);
       clearStagedAssets();
       await loadRemote();
       renderAll();
-      log("回滚完成，已恢复到 " + info.sha.slice(0, 10), "ok");
+      log("回滚完成，已恢复到 " + info.sha.slice(0, 10) + ` 并刷新缓存版本 (${indexEntry.version})`, "ok");
     } catch (e) {
       log("回滚失败：" + e.message, "err");
       setStatus("回滚失败", "error");

@@ -6,7 +6,7 @@
   <title>山河行记 · 影像作品档案</title>
   <meta name="description" content="山河行记 — 记录山野、水色与途中的光影，照片与视频两大影像档案。" />
   <meta name="theme-color" content="#000000" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20270102a" />
+  <link rel="stylesheet" href="assets/css/style.css?v=20270102b" />
 </head>
 <body>
   <header class="site-header" id="header">
@@ -18,6 +18,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
+      <a href="#regions" class="nav-regions">行万里路</a>
       <a href="#archive" data-category="photo" class="active">照片</a>
       <a href="#archive" data-category="video">视频</a>
       <a href="#about">关于</a>
@@ -37,6 +38,25 @@
         <span class="scroll-text">下滑 · 进入画廊</span>
         <span class="scroll-line" aria-hidden="true"></span>
       </a>
+    </section>
+
+    <section class="journey" id="regions" aria-labelledby="journeyTitle">
+      <div class="journey-inner">
+        <h2 class="journey-title" id="journeyTitle">行万里路</h2>
+        <p class="journey-lead">用脚步丈量山河，用镜头收藏途中，把一路风尘与相逢，都写成光影的行旅。</p>
+        <div class="map__toolbar">
+          <p class="map__stat" id="mapStat">已点亮 <strong>17</strong> 个地区 · 共 <strong>1063</strong> 张作品</p>
+          <button type="button" class="map__back" id="mapBack" hidden>← 返回全图</button>
+          <p class="map__hint" id="mapHint">点击高亮地区，浏览作品</p>
+        </div>
+        <div class="map__layout" id="mapLayout">
+          <div class="map__canvas" id="mapCanvas">
+            <p class="map__status" id="mapStatus">正在载入地图…</p>
+          </div>
+          <aside class="map__detail" id="mapDetail" hidden aria-label="地区作品"></aside>
+        </div>
+        <p class="map__key">部分点位为示意位置 · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>
+      </div>
     </section>
 
     <section class="archive" id="archive">
@@ -188,8 +208,12 @@
   </div>
 
 
-  <script src="data/photos.js?v=20270102a"></script>
-  <script src="data/video-catalog.js?v=20270102a"></script>
-  <script src="assets/js/app.js?v=20270102a"></script>
+  <div class="map__tooltip" id="mapTooltip" hidden></div>
+
+  <script src="data/photos.js?v=20270102b"></script>
+  <script src="data/video-catalog.js?v=20270102b"></script>
+  <script src="data/journey-map.js?v=20270103a"></script>
+  <script src="assets/js/app.js?v=20270102b"></script>
+  <script src="assets/js/journey-map.js?v=20270103a"></script>
 </body>
 </html>

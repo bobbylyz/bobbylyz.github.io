@@ -5,6 +5,24 @@
   const videoData = window.PORTFOLIO_VIDEO_CATALOG;
   if (!photoData || !Array.isArray(photoData.photos) || !Array.isArray(photoData.albums)) return;
 
+  // 防御：即使 CDN 短暂返回旧数据，已删资源 404 时也隐藏裂图，不向访客暴露 alt 文字
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.brokenHandled) return;
+    img.dataset.brokenHandled = "1";
+    const card = img.closest(".masonry-item");
+    if (card) { card.classList.add("is-broken"); return; }
+    const cover = img.closest(".album-cover, .album-hero-img");
+    if (cover) {
+      const placeholder = document.createElement("span");
+      placeholder.className = "album-cover-empty";
+      placeholder.textContent = "暂无影像";
+      img.replaceWith(placeholder);
+      return;
+    }
+    img.style.visibility = "hidden";
+  }, true);
+
   function makeCatalog(cfg) {
     const c = Object.assign({}, cfg);
     c.byId = new Map(c.items.map((p) => [p.id, p]));
@@ -72,6 +90,7 @@
     albumFilter: "all",
     sort: "desc",
     albumId: null,
+    regionId: null,
     archiveScroll: 0,
     list: [],
     galleryList: [],
@@ -471,6 +490,7 @@
     const next = pos < c.albums.length - 1 ? c.albums[pos + 1] : null;
 
     state.albumId = id;
+    state.regionId = null;
     document.querySelector(".hero").hidden = true;
     header.classList.add("scrolled");
     $("archive").hidden = true;
@@ -542,10 +562,58 @@
     renderAlbumDetail(id, true);
   }
 
+  // Region gallery (from the 行万里路 map)
+  function renderRegionDetail(code) {
+    const jm = window.JOURNEY_MAP;
+    if (!jm || !jm.photos || !jm.provinces || !jm.provinces[code]) { renderArchive(); return; }
+    const ids = Object.keys(jm.photos)
+      .filter((pid) => jm.photos[pid] && jm.photos[pid].area === code)
+      .map(Number);
+    const list = ids.map((id) => catalogs.photo.byId.get(id)).filter(Boolean);
+    if (!list.length) { renderArchive(); return; }
+    const name = jm.provinces[code];
+    const reg = (jm.regions || []).find((r) => r.id === code);
+    const years = reg ? reg.years : "";
+    const cover = reg ? reg.cover : list[0].thumb;
+    state.albumId = null;
+    state.regionId = code;
+    document.querySelector(".hero").hidden = true;
+    header.classList.add("scrolled");
+    $("archive").hidden = true;
+    $("albumDetail").hidden = false;
+    $("crumbPath").textContent = `行万里路 / ${name}`;
+    $("backToIndex").textContent = "← 返回行万里路";
+    $("albumHead").innerHTML = `
+      <div class="album-hero-img">${coverHtml(cover, `alt="${esc(name)}"`)}</div>
+      <div class="album-copy">
+        <p class="album-kicker">FOOTPRINTS · ${esc(code)}</p>
+        <h2>${esc(name)}</h2>
+        <div class="album-facts">
+          <span>拍摄地区 <strong>${esc(name)}</strong></span>
+          <span>影像数量 <strong>${list.length} 幅</strong></span>
+          ${years ? `<span>拍摄年份 <strong>${esc(years)}</strong></span>` : ""}
+        </div>
+        <div class="album-dir-line">部分点位为示意位置，按拍摄地归集</div>
+      </div>`;
+    $("albumPager").innerHTML = "";
+    $("clipList").hidden = true;
+    $("clipList").innerHTML = "";
+    fillGallery($("albumGallery"), list, "photo");
+    window.scrollTo(0, 0);
+  }
+
   function closeAlbum() {
     state.albumId = null;
+    const returningRegion = state.regionId;
+    state.regionId = null;
     renderArchive();
-    if (location.hash.startsWith("#album=") || location.hash.startsWith("#valbum=")) {
+    if (returningRegion) {
+      history.replaceState(null, "", "#regions");
+      const target = document.getElementById("regions");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (location.hash.startsWith("#album=") || location.hash.startsWith("#valbum=") || location.hash.startsWith("#region=")) {
       history.replaceState(null, "", `#category=${state.category}`);
     }
     window.scrollTo({ top: state.archiveScroll || $("archive").offsetTop - 70, behavior: "auto" });
@@ -787,6 +855,18 @@
 
   function syncFromHash() {
     const h = location.hash;
+    const rm = h.match(/^#region=([^&]+)$/);
+    if (rm) {
+      renderRegionDetail(decodeURIComponent(rm[1]));
+      return;
+    }
+    if (h === "#regions") {
+      state.albumId = null;
+      state.regionId = null;
+      renderArchive();
+      document.getElementById("regions")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     const va = h.match(/^#valbum=([^&]+)$/);
     if (va) {
       const id = decodeURIComponent(va[1]);
